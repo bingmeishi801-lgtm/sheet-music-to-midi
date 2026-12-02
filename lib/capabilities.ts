@@ -11,3 +11,11 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
 export function capabilityById(id?: string): CapabilityContract | undefined {
   return id ? capabilityContracts.find((contract) => contract.id === id) : undefined;
 }
+
+// Native score workbench operations preserve the raster and cancellation signal.
+export const nativeCapabilityRunners = {
+  "recognize-piano-page": async (...args: Parameters<typeof import("./score/browser").runReading>) => {
+    const { runReading } = await import("./score/browser");
+    return runReading(...args);
+  },
+} as const;

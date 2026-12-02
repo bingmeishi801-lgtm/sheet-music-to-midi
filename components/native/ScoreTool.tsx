@@ -1,0 +1,125 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import type { scoreStrings } from '../../lib/ui-strings';
+import { openScore, orient, type Reading, type ScoreSource } from '../../lib/score/browser';
+import { nativeCapabilityRunners } from '../../lib/capabilities';
+import { ScorePlayback } from './ScorePlayback';
+
+const operation = 'recognize-piano-page' as const;
+import { encodeMidi } from '../../lib/score/midi.mjs';
+
+type Stage = 'empty' | 'loading' | 'ready' | 'reading' | 'complete' | 'error';
+export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
+  const [stage, setStage] = useState<Stage>('empty');
+  const [source, setSource] = useState<ScoreSource>();
+  const [page, setPage] = useState(1);
+  const [rotation, setRotation] = useState(0);
+  const [picture, setPicture] = useState('');
+  const [result, setResult] = useState<Reading>();
+  const [measure, setMeasure] = useState(1);
+  const [message, setMessage] = useState('');
+  const [drag, setDrag] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const choose = useRef<HTMLButtonElement>(null);
+  const primary = useRef<HTMLButtonElement>(null);
+  const raster = useRef<HTMLCanvasElement | null>(null);
+  const raw = useRef<HTMLCanvasElement | null>(null);
+  const job = useRef<AbortController | null>(null);
+  const ticket = useRef(0);
+  const opened = useRef<ScoreSource | null>(null);
+  useEffect(() => () => { ticket.current++; job.current?.abort(); opened.current?.close(); }, []);
+  const busy = stage === 'loading' || stage === 'reading';
+
+  function show(canvas: HTMLCanvasElement, turns: number) {
+    raster.current = orient(canvas, turns);
+    setPicture(raster.current.toDataURL('image/png'));
+  }
+  async function select(s: ScoreSource, n: number, token: number) {
+    const c = await s.draw(n);
+    if (token !== ticket.current) return;
+    raw.current = c;
+    setPage(n); setRotation(0); show(c, 0); setStage('ready');
+  }
+  function resetReading() { setResult(undefined); setMeasure(1); setMessage(''); }
+  async function load(file?: File) {
+    if (!file) return;
+    const token = ++ticket.current;
+    job.current?.abort(); opened.current?.close(); opened.current = null;
+    raw.current = raster.current = null;
+    setSource(undefined); setPicture(''); resetReading(); setStage('loading');
+    try {
+      const s = await openScore(file);
+      if (token !== ticket.current) { s.close(); return; }
+      opened.current = s; setSource(s);
+      await select(s, 1, token);
+    } catch { if (token === ticket.current) setStage('error'); }
+  }
+  async function switchPage(n: number) {
+    if (!source || busy || n === page) return;
+    const token = ++ticket.current;
+    raw.current = raster.current = null;
+    setPicture(''); resetReading(); setStage('loading');
+    try { await select(source, n, token); }
+    catch { if (token === ticket.current) setStage('error'); }
+  }
+  async function convert() {
+    if (busy) return;
+    if (!raster.current) { choose.current?.focus(); return; }
+    const controller = new AbortController();
+    job.current = controller;
+    resetReading(); setStage('reading');
+    try {
+      const reading = await nativeCapabilityRunners[operation](raster.current, page, controller.signal);
+      if (!controller.signal.aborted) { setResult(reading); setStage('complete'); }
+    } catch { if (!controller.signal.aborted) setStage('error'); }
+    finally { if (job.current === controller) job.current = null; }
+  }
+  function cancel() {
+    if (stage === 'loading') { ++ticket.current; opened.current?.close(); opened.current = null; setSource(undefined); }
+    job.current?.abort(); setStage(raster.current ? 'ready' : 'empty');
+    requestAnimationFrame(() => (raster.current ? primary.current : choose.current)?.focus());
+  }
+  function download() {
+    if (!result || !source) return;
+    try {
+      const bytes = encodeMidi(result.notes, result.duration);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/midi' }));
+      const link = document.createElement('a'); link.href = url;
+      link.download = `${source.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N} -]/gu, '_').slice(0, 100)}-page-${page}.mid`;
+      link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 15_000); setMessage(t.saved);
+    } catch { setMessage(t.downloadError); }
+  }
+  const selected = result?.measures.find(m => m.number === measure);
+  const crop = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!selected || !crop.current || !raster.current) return;
+    const [x, y, width, height] = selected.box;
+    const output = crop.current;
+    output.width = width; output.height = height;
+    output.getContext('2d')?.drawImage(raster.current, x, y, width, height, 0, 0, width, height);
+  }, [selected]);
+  return <section id="choose-your-page" className="score-tool" aria-label={t.title} data-tool="single-page" data-capability="single-page" data-operation={operation} data-state={stage}>
+    
+    <div className={`score-drop${source ? ' has-file' : ''}${drag ? ' is-dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); void load(e.dataTransfer.files[0]); }}>
+      {!source && <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 20v6h22v-6M16 22V5m-6 6 6-6 6 6"/></svg>}
+      <h2>{source?.name ?? t.drop}</h2>
+      <input id="score-file" ref={picker} hidden aria-label={t.choose} type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" data-tool-input="source" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void load(file); }}/>
+      <button ref={choose} className="score-choose" type="button" onClick={() => picker.current?.click()}>{source ? t.changeFile : t.choose}</button>
+      {!source && <p>{t.formats}</p>}
+    </div>
+    {picture && <div className="score-source"><div className="score-preview"><img src={picture} alt={t.preview}/></div>
+    {source && source.pages > 1 && <label>{t.page} <select data-page-picker value={page} disabled={busy} onChange={e => void switchPage(Number(e.target.value))}>{Array.from({ length: source.pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}<details><summary>{t.options}</summary><button type="button" disabled={busy} onClick={() => { if (!raw.current) return; const n = (rotation + 1) % 4; setRotation(n); show(raw.current, n); resetReading(); setStage('ready'); }}>{t.rotate}</button></details></div>}
+    <button className="score-primary" type="button" data-tool-action="run" data-tool-primary ref={primary} aria-disabled={!picture || busy} onClick={() => void convert()}>{busy ? (stage === 'loading' ? t.loading : t.reading) : picture ? t.run : t.wait}</button>
+    {busy && <div className="score-progress"><p role="status">{stage === 'loading' ? t.loading : t.reading}</p><progress aria-label={stage === 'loading' ? t.loading : t.reading} max={2} value={stage === 'loading' ? 0 : 1}/><button type="button" onClick={cancel}>{t.cancel}</button></div>}
+    {stage === 'error' && <p role="alert" data-tool-error>{t.invalid}</p>}
+    {result && <div data-tool-result data-tool-output data-state="success" className="score-result"><div className="score-result-heading"><div><p role="status">{t.complete}</p><h3>{t.review}</h3></div><button type="button" data-tool-download onClick={download}>{t.download}</button></div><div className="score-review-grid">
+      {selected && <figure className="score-crop" data-source-measure={selected.number}>
+        <canvas ref={crop} aria-hidden="true"/>
+        <figcaption>{t.page} {selected.page}, {t.measure.toLowerCase()} {selected.number}</figcaption>
+        {selected.count === 0 && <p>{t.noMeasureNotes}</p>}
+      </figure>}
+      <div><p className="score-review-note">{t.uncertain}</p><ScorePlayback reading={result} measure={measure} onMeasure={setMeasure} strings={t}/></div>
+    </div><p role="status">{message}</p></div>}
+  </section>;
+}
