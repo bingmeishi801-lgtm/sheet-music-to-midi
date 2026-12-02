@@ -1,0 +1,40 @@
+{
+  "title": "Sheet Music to MIDI Privacy",
+  "description": "Understand what information is used when you convert a piano score, pay for a plan, or contact the site owner.",
+  "h1": "Privacy",
+  "heroText": "This notice explains what information is involved when you use Sheet Music to MIDI.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "conversion-data",
+      "title": "Your score files",
+      "body": "The converter uses your selected score pages to recognize the notation and produce the result. Remove names or annotations that the converter does not need before selecting a file."
+    },
+    {
+      "id": "billing-data",
+      "title": "Payments and subscriptions",
+      "body": "The payment provider handles payment details at checkout. The site uses subscription status to determine what your plan includes."
+    },
+    {
+      "id": "support-data",
+      "title": "Messages and requests",
+      "body": "The site keeps form messages so the owner can respond. Do not include passwords, card numbers, or private scores in a message.",
+      "items": [
+        {
+          "title": "Ask about your information",
+          "body": "Use the [contact form](/contact/) to ask about access or deletion. See the [terms of use](/terms/) for the rules that apply to your score files."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

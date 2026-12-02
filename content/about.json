@@ -1,0 +1,40 @@
+{
+  "title": "About Sheet Music to MIDI",
+  "description": "See how Sheet Music to MIDI reads printed piano notation, what the result contains, and who runs the converter.",
+  "h1": "About Sheet Music to MIDI",
+  "heroText": "Sheet Music to MIDI is for pianists and teachers who want to work from a score without entering every note by hand.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-reads",
+      "title": "From score to notes",
+      "body": "The [piano score converter](/) reads printed sheet music. Compare recognized notes with the page preview to check pitch against the score.",
+      "items": [
+        {
+          "title": "One track per hand",
+          "body": "The editable MIDI file puts the two hands on separate tracks. DAW import means opening the MIDI in music production software, where you can edit either hand without changing the other."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Built for piano scores",
+      "body": "The converter reads notation rather than recordings. It does not separate other instruments from a full ensemble score."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "This is an independent site run by its owner. You can reach the owner through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Sheet Music to MIDI",
+    "url": "https://site.example/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

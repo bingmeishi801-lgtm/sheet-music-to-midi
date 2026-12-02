@@ -1,0 +1,40 @@
+{
+  "title": "Sheet Music to MIDI Terms",
+  "description": "Read the terms for using the piano score converter, exporting results, and paying for a subscription.",
+  "h1": "Terms",
+  "heroText": "These terms apply when you use Sheet Music to MIDI to convert a score or pay for a plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "score-rights",
+      "title": "Permission to convert",
+      "body": "Only submit score pages you have the right to use. Converting a score does not give you permission to share or sell the resulting file."
+    },
+    {
+      "id": "conversion-results",
+      "title": "Review before use",
+      "body": "Recognition can misread notation. Check the result against your score before using it in practice materials, an arrangement, or a performance."
+    },
+    {
+      "id": "paid-exports",
+      "title": "Paid plans and exports",
+      "body": "Paid exports require an eligible plan. See [subscription pricing](/pricing/) for plan allowances and billing options.",
+      "items": [
+        {
+          "title": "Refund rights",
+          "body": "These terms do not limit any refund rights you have under applicable law. Use the [contact form](/contact/) for questions about a charge."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms",
+    "url": "https://site.example/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

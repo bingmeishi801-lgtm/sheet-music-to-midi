@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/bound-pages.png",
+    "/images/import-workspace.png",
+    "/images/page-details.png",
+    "/images/plan-scores.png",
+    "/images/practice-page.png",
+    "/images/source-review.png",
+    "/images/support-passage.png",
+    "/images/vision-manifest.json",
+    "/images/entities/pages-per-job.svg",
+    "/images/entities/pages-per-month.svg",
+    "/images/entities/files-per-batch.svg"
+  ],
+  "missing": []
+}
