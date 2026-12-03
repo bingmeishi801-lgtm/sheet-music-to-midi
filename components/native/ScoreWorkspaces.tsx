@@ -123,7 +123,7 @@ export function ScoreWorkspace({ mode, modeSwitch }: { mode: Mode; modeSwitch?: 
   return <section className="score-tool desk-panel" id={mode} aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
     <div className="desk-controls">
       {modeSwitch}
-      <div className="score-drop" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void add(Array.from(event.dataTransfer.files)); }}>
+      <div className={`score-drop${scores.length ? ' has-scores' : ''}`} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void add(Array.from(event.dataTransfer.files)); }}>
         <h2>{batch ? 'Add up to five scores' : 'Choose pages from one PDF'}</h2>
         <p>{batch ? 'Review each score separately. JPG, PNG or PDF, up to 15 MB each.' : 'Pick the pages in the order they are printed. PDF, up to 15 MB.'}</p>
         <input hidden type="file" multiple={batch} accept={batch ? '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png' : '.pdf,application/pdf'} data-tool-input="source" aria-label={batch ? 'Add scores' : 'Choose PDF'} ref={input} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }}/>
