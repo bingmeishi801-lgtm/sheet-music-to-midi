@@ -75,7 +75,16 @@ export function ConverterDesk() {
     {MODES.map(([id, label]) => <button key={id} type="button" data-mode={id} aria-pressed={mode === id} onClick={() => { if (id !== mode) { moved.current = true; setMode(id); } }}>{label}</button>)}
   </div>;
 
-  return <div className="desk" ref={root}>
+  // A file handed to a mode that is not shown (a script, or a saved replay that
+  // targets its data-tool scope directly) brings that mode into view, so its
+  // next step can be seen and pressed.
+  const reveal = (target: EventTarget) => {
+    const panel = (target as HTMLElement).closest?.('[data-desk-panel]')?.getAttribute('data-desk-panel');
+    const match = MODES.find(([id]) => id === panel);
+    if (match && match[0] !== mode) setMode(match[0]);
+  };
+
+  return <div className="desk" ref={root} onChangeCapture={event => reveal(event.target)}>
     <div data-desk-panel="single-page" hidden={mode !== 'single-page'}><ScoreTool strings={scoreStrings} modeSwitch={modeSwitch} /></div>
     <div data-desk-panel="ordered-pages" hidden={mode !== 'ordered-pages'}><ScoreWorkspace mode="ordered-pages" modeSwitch={modeSwitch} /></div>
     <div data-desk-panel="score-batch" hidden={mode !== 'score-batch'}><ScoreWorkspace mode="score-batch" modeSwitch={modeSwitch} /></div>
