@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-03 · Keep the approved piano-lacquer redesign and build every later repair inside it: near-blacks #121211 and #1f1e1c, off-white text #f1eee8, yellow #f2c230 only on the converter's next-step button, no blue; DM Serif Display / DM Sans / DM Mono; the three-mode converter desk (ConverterDesk) and the How it works picture chapters (HomePage, ReadingSpecimen). A repair changes behaviour or copy in place; it never restores the old blue look or the old HomePage/ScoreTool layout. — owner's words: "可以提交", "合并后重新提交" — examples, not rules: none — why: a QA repair restarted from an older version and dropped the redesign once already (from owner, via source-patch)
 
 ## Never do
 - 2026-12-02 · 不要用带「3 Pages Free」的旧分享图补本站素材链，也不要把图库候选或陈列示意当作可下载谱例。 — why: 免费权益是完整单页；该图会误导访客，候选尚未核实授权，也不能证明识谱结果。 (from run_da8d247b-e95-design)
