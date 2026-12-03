@@ -4,13 +4,13 @@ import type { NativeRouteProps } from './registry';
 import { CopyText } from './CopyText';
 import { PlanCards } from './PlanCards';
 
-export function PricingPage({ config, content , route }: NativeRouteProps) {
+export function PricingPage({ config, content }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" tabIndex={-1} className="score-inner pricing-page">
+  return <><SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={config.nav}/><main id="main" tabIndex={-1} className="score-inner pricing-page">
     <header className="inner-heading"><h1>{content.h1}</h1><p className="lead"><CopyText text={content.heroText}/></p></header>
     {content.sections.map(section => <section className="pricing-section" id={section.id} key={section.id}>
       <h2>{section.title}</h2>
-      {section.id === 'plans' ? <PlanCards items={section.items ?? []} yearlyNote={section.body} free={content.ctas.find(cta => cta.href === '/' && cta.action !== 'checkout')} t={t}/> : <>
+      {section.id === 'plans' ? <PlanCards items={section.items ?? []} yearlyNote={section.body} free={content.ctas.find(cta => cta.href === '/' && (!cta.action || cta.action === 'link'))} t={t}/> : <>
         <p>{section.id === 'checkout-note' && <>{t.billingPreview} </>}<CopyText text={section.body}/></p>
         {section.table && <><div className="pricing-table-scroll" role="region" aria-label={section.title} tabIndex={0}><table>
           {section.table.caption && <caption>{section.table.caption}</caption>}
@@ -20,5 +20,5 @@ export function PricingPage({ config, content , route }: NativeRouteProps) {
         {section.id === 'faq' && content.faq?.map(entry => <details className="pricing-question" key={entry.question}><summary>{entry.question}</summary><p><CopyText text={entry.answer}/></p></details>)}
       </>}
     </section>)}
-  </main><SiteFooter config={config}/></>;
+  </main><SiteFooter brandName={config.brandName} footerNote={config.footerNote} footerGroups={config.footerGroups}/></>;
 }
