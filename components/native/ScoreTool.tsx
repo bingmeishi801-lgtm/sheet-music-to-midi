@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ReviewSpecimen } from './ReviewSpecimen';
 import type { scoreStrings } from '../../lib/ui-strings';
 import { openScore, isPdf, orient, preloadPdf, type Reading, type ScoreSource } from '../../lib/score/browser';
 import { nativeCapabilityRunners } from '../../lib/capabilities';
@@ -10,7 +11,7 @@ const operation = 'recognize-piano-page' as const;
 import { encodeMidi } from '../../lib/score/midi.mjs';
 
 type Stage = 'empty' | 'loading' | 'ready' | 'reading' | 'complete' | 'error';
-export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
+export function ScoreTool({ strings: t, modeSwitch }: { strings: typeof scoreStrings; modeSwitch?: ReactNode }) {
   const [stage, setStage] = useState<Stage>('empty');
   const [source, setSource] = useState<ScoreSource>();
   const [pdfName, setPdfName] = useState<string>();
@@ -115,30 +116,33 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     output.width = width; output.height = height;
     output.getContext('2d')?.drawImage(raster.current, x, y, width, height, 0, 0, width, height);
   }, [selected]);
-  return <section id="choose-your-page" className="score-tool" aria-label={t.title} data-tool="single-page" data-capability="single-page" data-operation={operation} data-state={stage}>
-    
+  return <section id="choose-your-page" className="score-tool desk-panel" aria-label={t.title} data-tool="single-page" data-capability="single-page" data-operation={operation} data-state={stage}>
+    <div className="desk-controls">
+    {modeSwitch}
     <div className={`score-drop${source ? ' has-file' : ''}${drag ? ' is-dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); void load(e.dataTransfer.files[0]); }}>
-      {!source && <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 20v6h22v-6M16 22V5m-6 6 6-6 6 6"/></svg>}
+      {!source && <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M10 4h14l8 8v24H10z M24 4v8h8"/><path d="M18 27a3 3 0 1 1-3-3 3 3 0 0 1 3 3V16l7-2v10"/><path d="M25 24a3 3 0 1 1-3-3"/></svg>}
       <h2>{source?.name ?? pdfName ?? t.drop}</h2>
+      {!source && <p>{t.formats}, up to 15 MB</p>}
       <input id="score-file" ref={picker} hidden aria-label={t.choose} type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" data-tool-input="source" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void load(file); }}/>
       <button ref={choose} className="score-choose" type="button" onClick={() => picker.current?.click()}>{source ? t.changeFile : t.choose}</button>
-      {!source && <p>{t.formats}</p>}
     </div>
     {(source || pdfName) && <div className="score-source">
-      {pdfName && <label>{t.page} <select data-page-picker disabled={!source} value={source ? page : ""} onChange={e => void switchPage(Number(e.target.value))}>{source ? Array.from({ length: source.pages }, (_, i) => <option key={i} value={i + 1}>Page {i + 1}</option>) : <option value="">{stage === "error" ? "PDF unavailable" : "Reading PDF page list…"}</option>}</select></label>}
+      {pdfName && <label>{t.page} <select data-page-picker disabled={!source} value={source ? page : ""} onChange={e => void switchPage(Number(e.target.value))}>{source ? Array.from({ length: source.pages }, (_, i) => <option key={i} value={i + 1}>Page {i + 1} of {source.pages}</option>) : <option value="">{stage === "error" ? "PDF unavailable" : "Reading PDF page list…"}</option>}</select></label>}
       {picture && <><div className="score-preview"><img src={picture} alt={t.preview}/></div><details><summary>{t.options}</summary><button type="button" disabled={busy} onClick={() => { if (!raw.current) return; const n = (rotation + 1) % 4; setRotation(n); show(raw.current, n); resetReading(); setStage('ready'); }}>{t.rotate}</button></details></>}
     </div>}
     <button className="score-primary" type="button" data-tool-action="run" data-tool-primary ref={primary} aria-disabled={!source || stage === 'reading' || stage === 'error'} onClick={() => void convert()}>{stage === 'reading' ? t.reading : source ? t.run : stage === 'loading' ? t.loading : t.wait}</button>
-    {!busy && !result && <p className="score-result-hint">{t.resultHint}</p>}
     {busy && <div className="score-progress"><p role="status">{stage === 'loading' ? pdfName && !source ? 'Reading PDF page list…' : t.loading : t.reading}</p><progress aria-label={stage === 'loading' ? t.loading : t.reading} max={2} value={stage === 'loading' ? 0 : 1}/><button type="button" onClick={cancel}>{t.cancel}</button></div>}
     {stage === 'error' && <p role="alert" data-tool-error>{t.invalid}</p>}
-    {result && <div data-tool-result data-tool-output data-state="success" className="score-result"><div className="score-result-heading"><div><p role="status">{t.complete}</p><h3>{t.review}</h3></div><button type="button" data-tool-download onClick={download}>{t.download}</button></div><div className="score-review-grid">
+    </div>
+    <div className={`desk-review${busy ? ' is-reading' : ''}`}>
+    {result ? <div data-tool-result data-tool-output data-state="success" className="score-result"><div className="score-result-heading"><div><p role="status">{t.complete}</p><h3>{t.review}</h3></div><button type="button" className="score-download" data-tool-download onClick={download}>{t.download}</button></div><div className="score-review-grid">
       {selected && <figure className="score-crop" data-source-measure={selected.number}>
         <canvas ref={crop} aria-hidden="true"/>
         <figcaption>{t.page} {selected.page}, {t.measure.toLowerCase()} {selected.number}</figcaption>
         {selected.count === 0 && <p>{t.noMeasureNotes}</p>}
       </figure>}
       <div><p className="score-review-note">{t.uncertain}</p><ScorePlayback reading={result} measure={measure} onMeasure={setMeasure} strings={t}/></div>
-    </div><p role="status">{message}</p></div>}
+    </div><p role="status">{message}</p></div> : <ReviewSpecimen caption={t.resultHint}/>}
+    </div>
   </section>;
 }

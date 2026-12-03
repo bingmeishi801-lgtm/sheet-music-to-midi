@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ReviewSpecimen } from './ReviewSpecimen';
 import { openScore, runReading, type Reading, type ScoreSource } from '../../lib/score/browser';
 import { scoreStrings } from '../../lib/ui-strings';
 import { ScorePlayback } from './ScorePlayback';
@@ -30,10 +31,9 @@ function PageReview({ page }: { page: Page }) {
   </div>;
 }
 
-export function ScoreWorkspace({ mode }: { mode: Mode }) {
+export function ScoreWorkspace({ mode, modeSwitch }: { mode: Mode; modeSwitch?: ReactNode }) {
   const batch = mode === 'score-batch';
   const title = batch ? 'Score batch' : 'Ordered pages';
-  const [open, setOpen] = useState(false);
   const [scores, setScores] = useState<Score[]>([]);
   const [active, setActive] = useState({ id: 0, page: 0 });
   const [busy, setBusy] = useState(false);
@@ -120,33 +120,36 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     }
   }
 
-  return <details className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>{title}</summary>
-    <section className="score-tool" aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
-      <p>{batch ? 'Choose up to five scores and review each separately.' : 'Choose pages from one PDF. Ordered export follows the source page order.'}</p>
-      <p data-shipsite-plan>Review runs on this device. Paid downloads are not available at launch.</p>
+  return <section className="score-tool desk-panel" id={mode} aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
+    <div className="desk-controls">
+      {modeSwitch}
       <div className="score-drop" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void add(Array.from(event.dataTransfer.files)); }}>
+        <h2>{batch ? 'Add up to five scores' : 'Choose pages from one PDF'}</h2>
+        <p>{batch ? 'Review each score separately. JPG, PNG or PDF, up to 15 MB each.' : 'Pick the pages in the order they are printed. PDF, up to 15 MB.'}</p>
         <input hidden type="file" multiple={batch} accept={batch ? '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png' : '.pdf,application/pdf'} data-tool-input="source" aria-label={batch ? 'Add scores' : 'Choose PDF'} ref={input} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }}/>
-        <button type="button" disabled={busy} onClick={() => input.current?.click()}>{batch ? 'Add scores' : scores.length ? 'Change PDF' : 'Choose PDF'}</button>
+        <button type="button" className="score-choose" disabled={busy} onClick={() => input.current?.click()}>{batch ? 'Add scores' : scores.length ? 'Change PDF' : 'Choose PDF'}</button>
       </div>
       {scores.map(score => <fieldset className="score-page-picks" key={score.id} data-input-score disabled={busy}>
         <legend>{score.source.name}</legend>
-        {batch && <button type="button" onClick={() => { discard(score); setScores(current => current.filter(item => item.id !== score.id)); setStatus(''); setError(''); }}>Remove score</button>}
         <div>{Array.from({ length: score.source.pages }, (_, index) => index + 1).map(number => <label key={number}>
           <input type="checkbox" data-page-pick={number} checked={score.picks.includes(number)} disabled={score.picks.length >= 20 && !score.picks.includes(number)} onChange={() => toggle(score.id, number)}/> Page {number}
         </label>)}</div>
+        {batch && <button type="button" className="score-remove" onClick={() => { discard(score); setScores(current => current.filter(item => item.id !== score.id)); setStatus(''); setError(''); }}>Remove score</button>}
       </fieldset>)}
       <button type="button" data-tool-primary data-tool-action="run" className="score-primary" disabled={!ready || busy || complete} onClick={() => void run()}>{batch ? 'Review scores' : 'Review selected pages'}</button>
-      <p role="status">{status}</p>
-      {progress !== undefined && <div><progress aria-label="Selected pages reviewed" value={progress} max={total}/><button type="button" onClick={() => abort.current?.abort()}>Cancel review</button></div>}
+      <p className="desk-note" data-shipsite-plan>Review runs on this device. Paid downloads are not available at launch.</p>
+      <p role="status" className="desk-status">{status}</p>
+      {progress !== undefined && <div className="score-progress"><progress aria-label="Selected pages reviewed" value={progress} max={total}/><button type="button" onClick={() => abort.current?.abort()}>Cancel review</button></div>}
       {error && <p role="alert" data-tool-error>{error}</p>}
-      {shown && review && <div className="score-result" data-tool-output data-tool-result data-state={complete ? 'success' : 'partial'}>
-        {batch && <div className="score-review-actions">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => setActive({ id: score.id, page: 0 })}>{score.source.name}</button>)}</div>}
-        <div className="score-review-actions">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => setActive({ id: review.id, page: page.number })}>Page {page.number}</button>)}</div>
-        {open && <PageReview key={`${review.id}:${shown.number}`} page={shown}/>}
-      </div>}
-    </section>
-  </details>;
+    </div>
+    <div className="desk-review">
+      {shown && review ? <div className="score-result" data-tool-output data-tool-result data-state={complete ? 'success' : 'partial'}>
+        {batch && <div className="score-review-actions" role="group" aria-label="Scores">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => setActive({ id: score.id, page: 0 })}>{score.source.name}</button>)}</div>}
+        <div className="score-review-actions" role="group" aria-label="Pages">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => setActive({ id: review.id, page: page.number })}>Page {page.number}</button>)}</div>
+        <PageReview key={`${review.id}:${shown.number}`} page={shown}/>
+      </div> : <ReviewSpecimen caption={batch ? 'Each score gets its own bar-by-bar review once it has been read.' : 'The selected pages are read in order and reviewed bar by bar.'}/>}
+    </div>
+  </section>;
 }
 
 export function ScoreWorkspaces() {
