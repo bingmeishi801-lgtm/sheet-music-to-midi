@@ -7,7 +7,7 @@ import { CopyText } from './CopyText';
 export function ContactPage({ config, content }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return <>
-    <SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={config.nav}/>
+    <SiteHeader config={config}/>
     <main id="main" tabIndex={-1} className="score-inner contact-page">
       <header className="inner-heading"><h1>{content.h1}</h1><p className="lead"><CopyText text={content.heroText}/></p></header>
       <div className="contact-workspace">
@@ -18,6 +18,6 @@ export function ContactPage({ config, content }: NativeRouteProps) {
         </section>)}<a href="/">{t.converterLink}</a></div>
       </div>
     </main>
-    <SiteFooter brandName={config.brandName} footerNote={config.footerNote} footerGroups={config.footerGroups}/>
+    <SiteFooter config={config}/>
   </>;
 }

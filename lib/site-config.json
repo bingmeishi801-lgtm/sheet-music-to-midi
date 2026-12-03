@@ -6,475 +6,262 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Sheet Music to MIDI: Free Piano Score Converter",
-    "description": "Sheet Music to MIDI is designed for free conversion of one printed piano page, with separate playback for each hand. Conversion is not available yet.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Converter",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "1490873f14f3780aa9d2fd4d137b36d29d5dc2c5259d446b086a7cfeef7d4a98",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:45eabfff390b6ba51383873d68c3a45c66e30f424b859e25a1887b0840181b4a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Sheet Music to MIDI Pricing",
-    "description": "Compare free, Practice, and Repertoire plans for converting printed piano scores. See page allowances, batch limits, and monthly or annual billing.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "e891408f1b3b442d2bef50f2b443b719f9d19791a3ce357b795ec04e6df96b16",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:48d9f1a36c331f9acb7becc3e0b7fca1e7c90897559a0136798c7592b771260b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Sheet Music to MIDI",
-    "description": "See how Sheet Music to MIDI reads printed piano notation, what the result contains, and who runs the converter.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "06d163b577a4820398b670c1bcbc23e94b88ba299fd4082a9fe99f6157cb86e0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b45ea71038852cb50d6be826f3421d82b4c710aacbabc18377c12395d0de1025",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Sheet Music to MIDI Support: Contact",
-    "description": "Write to Sheet Music to MIDI about a score conversion, a feature request, billing, or your data.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "83100a66c126cd38ef1fe67bd4d3228e0667f2c07557e2a151793311898de912",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2ae83c340413653858546537da8f6bfa9d2b6f71ea3d71a4f6e08815f74b4a34",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Sheet Music to MIDI Privacy",
-    "description": "Understand what information is used when you convert a piano score, pay for a plan, or contact the site owner.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6b38fec9377b77c4fccb0f6264d3cf60242ef8db11de9ce2d843480d67458943",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3e5112cde9e2b688292f4eb48006acc84432afa841c55f642d248611538e6e6e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Sheet Music to MIDI Terms",
-    "description": "Read the terms for using the piano score converter, exporting results, and paying for a subscription.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "62b22d20d6dfe844b691059e00206998a212518cadc71eb3dcc50f22e63032ce",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1a01281dbf99e1170434ba0cd109574405a2d47f124f7924f6e63f00d44498ae",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-02"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Sheet Music to MIDI: Free Piano Score Converter",
+      "description": "Sheet Music to MIDI is designed for free conversion of one printed piano page, with separate playback for each hand. Conversion is not available yet.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Converter",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "1490873f14f3780aa9d2fd4d137b36d29d5dc2c5259d446b086a7cfeef7d4a98",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:45eabfff390b6ba51383873d68c3a45c66e30f424b859e25a1887b0840181b4a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Sheet Music to MIDI Pricing",
+      "description": "Compare free, Practice, and Repertoire plans for converting printed piano scores. See page allowances, batch limits, and monthly or annual billing.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "e891408f1b3b442d2bef50f2b443b719f9d19791a3ce357b795ec04e6df96b16",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:48d9f1a36c331f9acb7becc3e0b7fca1e7c90897559a0136798c7592b771260b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Sheet Music to MIDI",
+      "description": "See how Sheet Music to MIDI reads printed piano notation, what the result contains, and who runs the converter.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "06d163b577a4820398b670c1bcbc23e94b88ba299fd4082a9fe99f6157cb86e0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b45ea71038852cb50d6be826f3421d82b4c710aacbabc18377c12395d0de1025",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Sheet Music to MIDI Support: Contact",
+      "description": "Write to Sheet Music to MIDI about a score conversion, a feature request, billing, or your data.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "83100a66c126cd38ef1fe67bd4d3228e0667f2c07557e2a151793311898de912",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2ae83c340413653858546537da8f6bfa9d2b6f71ea3d71a4f6e08815f74b4a34",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Sheet Music to MIDI Privacy",
+      "description": "Understand what information is used when you convert a piano score, pay for a plan, or contact the site owner.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6b38fec9377b77c4fccb0f6264d3cf60242ef8db11de9ce2d843480d67458943",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3e5112cde9e2b688292f4eb48006acc84432afa841c55f642d248611538e6e6e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Sheet Music to MIDI Terms",
+      "description": "Read the terms for using the piano score converter, exporting results, and paying for a subscription.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "62b22d20d6dfe844b691059e00206998a212518cadc71eb3dcc50f22e63032ce",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1a01281dbf99e1170434ba0cd109574405a2d47f124f7924f6e63f00d44498ae",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    }
+  ],
   "nav": [
-  {
-    "label": "Converter",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Converter",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f5f7fa",
-  "surface": "#ffffff",
-  "text": "#1a2640",
-  "accent": "#245699",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "heroComposition": "Match render 1: centered 1200px container including gutters",
-  "radiusFamily": "",
-  "buttonGeometry": "48px high, 8px radius, padding 8px 14px, one accent-filled p",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.29,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f5f7fa",
     "surface": "#ffffff",
     "text": "#1a2640",
     "accent": "#245699",
-    "secondary": "#203658",
-    "gradient": {
-      "angle": 165,
-      "from": "#dce4ee",
-      "to": "#b6c7dd"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "heroComposition": "Match render 1: centered 1200px container including gutters",
+    "radiusFamily": "",
+    "buttonGeometry": "48px high, 8px radius, padding 8px 14px, one accent-filled p",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.29,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f5f7fa",
+      "surface": "#ffffff",
+      "text": "#1a2640",
+      "accent": "#245699",
+      "secondary": "#203658",
+      "gradient": {
+        "angle": 165,
+        "from": "#dce4ee",
+        "to": "#b6c7dd"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Bricolage Grotesque', sans-serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Bricolage Grotesque', sans-serif"
-  },
-  "variantDefaults": {
-    "tool": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.1
+    "variantDefaults": {
+      "tool": ""
     },
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.85,
-      "distance": 0.75,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One page, both hands",
-    "lede": "Turn a printed piano page into editable MIDI, then check the same measures and listen to each hand."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
       },
-      {
-        "type": "hero",
-        "variant": "深蓝练习场。未通过真谱验收的公开版本只呈现冻结开场和两条解释链接，不显示假上传控件或预填成品。"
-      },
-      {
-        "type": "group",
-        "variant": "预览和通过真谱验收的版本仅有一个工作区。按资格切换选页和批量能力，不渲染三张工具卡。",
-        "children": [
-          {
-            "type": "tool",
-            "capability": "single-page"
-          },
-          {
-            "type": "tool",
-            "capability": "ordered-pages"
-          },
-          {
-            "type": "tool",
-            "capability": "score-batch"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "choose-your-page"
-      },
-      {
-        "type": "steps",
-        "source": "input-and-review"
-      },
-      {
-        "type": "steps",
-        "source": "export-and-import"
-      },
-      {
-        "type": "prose",
-        "source": "limits"
-      },
-      {
-        "type": "prose",
-        "source": "reading-problems"
-      },
-      {
-        "type": "prose",
-        "source": "more-than-one-page"
-      },
-      {
-        "type": "actions",
-        "variant": "用冻结句子中的回到顶部作为一个有效页内链接。公开说明版回开场，工作版复焦文件入口。",
-        "source": "back-to-converter"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "footer"
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.85,
+        "distance": 0.75,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "checkout-note"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One page, both hands",
+      "lede": "Turn a printed piano page into editable MIDI, then check the same measures and listen to each hand."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-reads"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "挂载真实站点联系表单与发送状态"
-        },
-        {
-          "type": "prose",
-          "source": "message-details"
-        },
-        {
-          "type": "prose",
-          "source": "support-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "conversion-data"
-        },
-        {
-          "type": "prose",
-          "source": "billing-data"
-        },
-        {
-          "type": "prose",
-          "source": "support-data"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "score-rights"
-        },
-        {
-          "type": "prose",
-          "source": "conversion-results"
-        },
-        {
-          "type": "prose",
-          "source": "paid-exports"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -540,544 +327,780 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "checkout-note"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-reads"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "挂载真实站点联系表单与发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "message-details"
+          },
+          {
+            "type": "prose",
+            "source": "support-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "conversion-data"
+          },
+          {
+            "type": "prose",
+            "source": "billing-data"
+          },
+          {
+            "type": "prose",
+            "source": "support-data"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "score-rights"
+          },
+          {
+            "type": "prose",
+            "source": "conversion-results"
+          },
+          {
+            "type": "prose",
+            "source": "paid-exports"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深蓝练习场。未通过真谱验收的公开版本只呈现冻结开场和两条解释链接，不显示假上传控件或预填成品。"
+          },
+          {
+            "type": "group",
+            "variant": "预览和通过真谱验收的版本仅有一个工作区。按资格切换选页和批量能力，不渲染三张工具卡。",
+            "children": [
+              {
+                "type": "tool",
+                "capability": "single-page"
+              },
+              {
+                "type": "tool",
+                "capability": "ordered-pages"
+              },
+              {
+                "type": "tool",
+                "capability": "score-batch"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "choose-your-page"
+          },
+          {
+            "type": "steps",
+            "source": "input-and-review"
+          },
+          {
+            "type": "steps",
+            "source": "export-and-import"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "prose",
+            "source": "reading-problems"
+          },
+          {
+            "type": "prose",
+            "source": "more-than-one-page"
+          },
+          {
+            "type": "actions",
+            "variant": "用冻结句子中的回到顶部作为一个有效页内链接。公开说明版回开场，工作版复焦文件入口。",
+            "source": "back-to-converter"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "single-page",
-    "title": "Convert one score page",
-    "jtbd": "Convert one printed piano score page from a JPG, PNG, or selected PDF page into an editable two-hand MIDI file, with measure-aligned review and separate playback for each hand.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Choose file",
-        "help": "After preview, select the PDF page using [data-page-picker], then Convert selected pages. The review has buttons [data-hand=left] and [data-hand=right], one Play/Pause button, and Download MIDI.",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "One printed grand-staff piano page photographed as a 2–5 MB JPG or selected from a scanned PDF up to 15 MB."
+    {
+      "id": "single-page",
+      "title": "Convert one score page",
+      "jtbd": "Convert one printed piano score page from a JPG, PNG, or selected PDF page into an editable two-hand MIDI file, with measure-aligned review and separate playback for each hand.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose file",
+          "help": "After preview, select the PDF page using [data-page-picker], then Convert selected pages. The review has buttons [data-hand=left] and [data-hand=right], one Play/Pause button, and Download MIDI.",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "One printed grand-staff piano page photographed as a 2–5 MB JPG or selected from a scanned PDF up to 15 MB."
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Score review and MIDI file",
-      "description": "Real score crop and source location for the current measure, optional localized reading warnings, independent playback for each hand, and a downloadable Standard MIDI File with separate right and left"
+      ],
+      "output": {
+        "label": "Score review and MIDI file",
+        "description": "Real score crop and source location for the current measure, optional localized reading warnings, independent playback for each hand, and a downloadable Standard MIDI File with separate right and left"
+      },
+      "acceptance": [
+        {
+          "id": "review-page-two",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Page 2"
+            },
+            {
+              "kind": "contains",
+              "value": "Measure"
+            }
+          ],
+          "actions": [
+            {
+              "do": "select",
+              "target": "[data-page-picker]",
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-hand=left]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-hand=left]",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "[data-hand=right]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-hand=right]",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Download MIDI",
+              "minBytes": 70,
+              "type": "midi"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "two-page-study.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Score decoding, recognition, audition and free export run in the browser. Recognition code and any redistribution-cleared model assets are served by the site; the input and result never go to the serv"
     },
-    "acceptance": [
-      {
-        "id": "review-page-two",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Page 2"
-          },
-          {
-            "kind": "contains",
-            "value": "Measure"
-          }
-        ],
-        "actions": [
-          {
-            "do": "select",
-            "target": "[data-page-picker]",
-            "value": "2"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "[data-hand=left]"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-hand=left]",
-            "attr": "aria-pressed",
-            "equals": "true"
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "click",
-            "target": "[data-hand=right]"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-hand=right]",
-            "attr": "aria-pressed",
-            "equals": "true"
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "download",
-            "target": "Download MIDI",
-            "minBytes": 70,
-            "type": "midi"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "two-page-study.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
+    {
+      "id": "ordered-pages",
+      "title": "Convert pages of one score",
+      "jtbd": "Convert selected pages of a printed piano score in a PDF into one editable two-hand MIDI in page order, with measure-aligned review before authorized export.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose a PDF",
+          "help": "Select pages with the [data-page-pick] checkboxes. Review source-page tabs [data-review-page] in PDF order before choosing Download MIDI.",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "A 2–10 page printed piano score scanned into one PDF, up to 15 MB."
           }
         }
-      }
+      ],
+      "output": {
+        "label": "Ordered score review and MIDI",
+        "description": "Source-measure positions stay attached to their pages; selected pages join in PDF page order into one continuous editable two-hand MIDI, released only with server authorization."
+      },
+      "acceptance": [
+        {
+          "id": "reverse-selection-forward-export",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Measure"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-page-pick]",
+              "nth": [
+                1,
+                0
+              ]
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-review-page]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-review-page]",
+              "attr": "data-review-page",
+              "equals": "1",
+              "nth": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-review-page]",
+              "attr": "data-review-page",
+              "equals": "2",
+              "nth": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-review-page]",
+              "nth": 1
+            },
+            {
+              "do": "download",
+              "target": "Download MIDI",
+              "minBytes": 100,
+              "type": "midi"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "two-page-study.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Read and export locally; the site checks the signed-in plan and reserves eligible page usage on its server without receiving score pages or notes. Run the successful sample in a real test-mode Practic"
+    },
+    {
+      "id": "score-batch",
+      "title": "Convert a set of scores",
+      "jtbd": "Convert selected pages from multiple printed piano scores in PDFs into one editable two-hand MIDI per score, then export those files together as an authorized ZIP download.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose score PDFs",
+          "help": "Each source is shown as a group [data-input-score], with its own [data-page-pick] checkboxes. Review groups [data-review-score] before choosing Download ZIP.",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "document",
+            "profile": "Two to five independently named printed piano score PDFs, each up to 15 MB, with up to 20 selected pages across the job."
+          }
+        }
+      ],
+      "output": {
+        "label": "Score reviews and MIDI ZIP",
+        "description": "Separate source-linked reviews, one two-hand MIDI per input score and one ZIP of those files. A server entitlement check precedes release."
+      },
+      "acceptance": [
+        {
+          "id": "two-separate-score-entries",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "assert-count",
+              "target": "[data-input-score]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "click",
+              "target": "[data-input-score] [data-page-pick]",
+              "nth": [
+                0,
+                3
+              ]
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-review-score]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "download",
+              "target": "Download ZIP",
+              "minBytes": 150,
+              "type": "zip"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "two-page-study.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Recognition, MIDI and ZIP assembly are local. No input files or outputs enter the billing service. Run the successful sample after real test checkout in a signed-in Repertoire session with available q"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Convert one printed piano score page from a JPG, PNG, or selected PDF page into an editable two-hand MIDI file, with measure-aligned review and separate playback for each hand.",
+      "Convert selected pages of a printed piano score in a PDF into one editable two-hand MIDI in page order, with measure-aligned review before authorized export.",
+      "Convert selected pages from multiple printed piano scores in PDFs into one editable two-hand MIDI per score, then export those files together as an authorized ZIP download."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Score decoding, recognition, audition and free export run in the browser. Recognition code and any redistribution-cleared model assets are served by the site; the input and result never go to the serv"
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "ordered-pages",
-    "title": "Convert pages of one score",
-    "jtbd": "Convert selected pages of a printed piano score in a PDF into one editable two-hand MIDI in page order, with measure-aligned review before authorized export.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Choose a PDF",
-        "help": "Select pages with the [data-page-pick] checkboxes. Review source-page tabs [data-review-page] in PDF order before choosing Download MIDI.",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "A 2–10 page printed piano score scanned into one PDF, up to 15 MB."
-        }
-      }
-    ],
-    "output": {
-      "label": "Ordered score review and MIDI",
-      "description": "Source-measure positions stay attached to their pages; selected pages join in PDF page order into one continuous editable two-hand MIDI, released only with server authorization."
-    },
-    "acceptance": [
-      {
-        "id": "reverse-selection-forward-export",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Measure"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-page-pick]",
-            "nth": [
-              1,
-              0
-            ]
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-review-page]",
-            "min": 2,
-            "max": 2
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-review-page]",
-            "attr": "data-review-page",
-            "equals": "1",
-            "nth": 0
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-review-page]",
-            "attr": "data-review-page",
-            "equals": "2",
-            "nth": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-review-page]",
-            "nth": 1
-          },
-          {
-            "do": "download",
-            "target": "Download MIDI",
-            "minBytes": 100,
-            "type": "midi"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "two-page-study.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Read and export locally; the site checks the signed-in plan and reserves eligible page usage on its server without receiving score pages or notes. Run the successful sample in a real test-mode Practic"
-  },
-  {
-    "id": "score-batch",
-    "title": "Convert a set of scores",
-    "jtbd": "Convert selected pages from multiple printed piano scores in PDFs into one editable two-hand MIDI per score, then export those files together as an authorized ZIP download.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Choose score PDFs",
-        "help": "Each source is shown as a group [data-input-score], with its own [data-page-pick] checkboxes. Review groups [data-review-score] before choosing Download ZIP.",
-        "required": true,
-        "multiple": true,
-        "typical": {
-          "kind": "document",
-          "profile": "Two to five independently named printed piano score PDFs, each up to 15 MB, with up to 20 selected pages across the job."
-        }
-      }
-    ],
-    "output": {
-      "label": "Score reviews and MIDI ZIP",
-      "description": "Separate source-linked reviews, one two-hand MIDI per input score and one ZIP of those files. A server entitlement check precedes release."
-    },
-    "acceptance": [
-      {
-        "id": "two-separate-score-entries",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "assert-count",
-            "target": "[data-input-score]",
-            "min": 2,
-            "max": 2
-          },
-          {
-            "do": "click",
-            "target": "[data-input-score] [data-page-pick]",
-            "nth": [
-              0,
-              3
-            ]
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-review-score]",
-            "min": 2,
-            "max": 2
-          },
-          {
-            "do": "download",
-            "target": "Download ZIP",
-            "minBytes": 150,
-            "type": "zip"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "two-page-study.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZS9DYXRhbG9nIC9QYWdlcyAyIDAgUj4+CmVuZG9iagoyIDAgb2JqCjw8IC9UeXBlL1BhZ2VzIC9LaWRzWzMgMCBSIDQgMCBSXSAvQ291bnQgMiAvTWVkaWFCb3hbMCAwIDMyMCAxODBdIC9SZXNvdXJjZXM8PC9Gb250PDwvRiA3IDAgUj4+Pj4gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUvUGFnZSAvUGFyZW50IDIgMCBSIC9Db250ZW50cyA1IDAgUj4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlL1BhZ2UgL1BhcmVudCAyIDAgUiAvQ29udGVudHMgNiAwIFI+PgplbmRvYmoKNSAwIG9iago8PC9GaWx0ZXIvRmxhdGVEZWNvZGUvTGVuZ3RoIDMzOT4+CnN0cmVhbQp4nLWSu07EMBBFf+WWUOziOw8/WiTo0eYPAlsgtoCG30djO8ujDkokzxxf34wnc8yOT4hDHRdISxG8BTCdwHQA5wTOCdoG2gC5TJDLAEybSUQDcbOJaKJ2RdOJsllFNNC1Qm4lDuITsKZBIpiaWqaolg21hD9OJ/AYXbA0v6tRSYUJyARrva4VnkFpXaYWJhRihRiYMlzQKjyuk0NcwegiQdPoIa1ihRUwS5eZwDKogrWbscB1WBGthLihZmhFkzBq4XuCaphfYi2MI0XgKarrJ+IlzKAWwfcJg+HjJXRZIZCZuG/JGfcL7h5Bx3IOVybD8owbu8XyigTmnspMD7n+zuf+kD8seAeR4hzIMQzrBQfHQdBXhfcnOuA4aN/zqVhxBuOvIAbG0OfghKefrh41lp1dhWNKd3btk+F7d4AObf/QVvuPrvre14+m7lTpF9ej/T0KZW5kc3RyZWFtCmVuZG9iago2IDAgb2JqCjw8L0ZpbHRlci9GbGF0ZURlY29kZS9MZW5ndGggMzQxPj4Kc3RyZWFtCnictZO7TsQwEEV/5ZZQ7OI7Dz9aJOjR5g8CWyC2gIbfR2M7y6MOSiTPHF/fjMfOMTs+IQ51XCAtRfAWwHQC0wGcEzgnaBtoA+QyQS4DMG0mEQ3EzSaiidoVTSfKZhXRQNcKuZU4iE/AmgaJYGpqmaJaNtQS/jidwGN0wdL8rkYlFSYgE6z1ulZ4BqV1mVqYUIgVYmDKcEGr8NhODnEFo4sETaOHtIoVVsAsXWYCy6AK1m7GAtdhRbQS4oaaoRVNwqiF7wmqYX6JsTCWFIGnqK6viJcwg1oE3ysMho+X0GWFQGbiviVn3C+4ewQdyzlcmQzLM27sFssrEph7KjM95Po7n/ND/rDgHUSKdSDHMa8XHBwHQR8V3p/ogOOgfc6nYsUZjFNBXBhDvwcnPP10denO+7oKxy3d2TWOPJW9O8D+G+7fVv+Prtre24+m6j7b/wLruP1HCmVuZHN0cmVhbQplbmRvYmoKNyAwIG9iago8PCAvVHlwZS9Gb250IC9TdWJ0eXBlL1R5cGUxIC9CYXNlRm9udC9UaW1lcy1Cb2xkPj4KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU2IDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIzMyAwMDAwMCBuIAowMDAwMDAwMjk0IDAwMDAwIG4gCjAwMDAwMDA3MDEgMDAwMDAgbiAKMDAwMDAwMTExMCAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgOCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxMTc3CiUlRU9GCg=="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Recognition, MIDI and ZIP assembly are local. No input files or outputs enter the billing service. Run the successful sample after real test checkout in a signed-in Repertoire session with available q"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Convert one printed piano score page from a JPG, PNG, or selected PDF page into an editable two-hand MIDI file, with measure-aligned review and separate playback for each hand.","Convert selected pages of a printed piano score in a PDF into one editable two-hand MIDI in page order, with measure-aligned review before authorized export.","Convert selected pages from multiple printed piano scores in PDFs into one editable two-hand MIDI per score, then export those files together as an authorized ZIP download."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [
-  {
-    "path": "/images/practice-page.png",
-    "subject": "A printed score on a piano stand",
-    "purpose": "",
-    "alt": "Printed music on a piano stand",
-    "source": "https://images.pexels.com/photos/6671962/pexels-photo-6671962.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/sheet-music-on-digital-piano-6671962/",
-    "license": "pexels-license",
-    "attribution": "Tima Miroshnichenko via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Below the converter, crop to retain the entire page and its support."
-  },
-  {
-    "path": "/images/page-details.png",
-    "subject": "A close view of printed piano notation",
-    "purpose": "",
-    "alt": "Close view of a printed music passage",
-    "source": "https://images.pexels.com/photos/4231581/pexels-photo-4231581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-musical-notes-and-piano-keys-4231581/",
-    "license": "pexels-license",
-    "attribution": "Jana T. via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "input-and-review",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Use an intact horizontal passage rather than a full page."
-  },
-  {
-    "path": "/images/import-workspace.png",
-    "subject": "A keyboard beside a laptop in a practice space",
-    "purpose": "",
-    "alt": "A keyboard next to a laptop",
-    "source": "https://images.pexels.com/photos/7097814/pexels-photo-7097814.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-man-playing-piano-7097814/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "export-and-import",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Wide context frame alongside import guidance."
-  },
-  {
-    "path": "/images/bound-pages.png",
-    "subject": "An open music book with visible binding",
-    "purpose": "",
-    "alt": "An open music book with facing pages visible",
-    "source": "https://images.pexels.com/photos/210804/pexels-photo-210804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/music-sheet-page-210804/",
-    "license": "pexels-license",
-    "attribution": "Pixabay via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "limits",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Keep gutter and both page edges in frame."
-  },
-  {
-    "path": "/images/plan-scores.png",
-    "subject": "Separate scores for different pieces",
-    "purpose": "",
-    "alt": "Separate printed scores",
-    "source": "https://images.pexels.com/photos/6670753/pexels-photo-6670753.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-musical-notes-on-piano-6670753/",
-    "license": "pexels-license",
-    "attribution": "Tima Miroshnichenko via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "comparison",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Below the comparison, away from price and checkout."
-  },
-  {
-    "path": "/images/source-review.png",
-    "subject": "Detail of sheet music on paper",
-    "purpose": "",
-    "alt": "Printed music notation on paper",
-    "source": "https://images.pexels.com/photos/4146641/pexels-photo-4146641.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/musical-notes-on-white-paper-4146641/",
-    "license": "pexels-license",
-    "attribution": "César Guillotel via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/about/",
-    "sectionId": "how-it-reads",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set alongside the method explanation."
-  },
-  {
-    "path": "/images/support-passage.png",
-    "subject": "A pencil resting on a score",
-    "purpose": "",
-    "alt": "A pencil resting on printed music",
-    "source": "https://images.pexels.com/photos/7802291/pexels-photo-7802291.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-guitar-beside-sheet-music-7802291/",
-    "license": "pexels-license",
-    "attribution": "Pavel Danilyuk via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "message-details",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "One small detail after the form."
-  },
-  {
-    "path": "/images/entities/pages-per-job.svg",
-    "subject": "Pages per job",
-    "purpose": "",
-    "alt": "Pages per job",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pages-per-job",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pages-per-month.svg",
-    "subject": "Pages per month",
-    "purpose": "",
-    "alt": "Pages per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pages-per-month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/files-per-batch.svg",
-    "subject": "Files per batch",
-    "purpose": "",
-    "alt": "Files per batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "files-per-batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/practice-page.png",
+      "subject": "A printed score on a piano stand",
+      "purpose": "",
+      "alt": "Printed music on a piano stand",
+      "source": "https://images.pexels.com/photos/6671962/pexels-photo-6671962.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/sheet-music-on-digital-piano-6671962/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Below the converter, crop to retain the entire page and its support."
+    },
+    {
+      "path": "/images/page-details.png",
+      "subject": "A close view of printed piano notation",
+      "purpose": "",
+      "alt": "Close view of a printed music passage",
+      "source": "https://images.pexels.com/photos/4231581/pexels-photo-4231581.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-musical-notes-and-piano-keys-4231581/",
+      "license": "pexels-license",
+      "attribution": "Jana T. via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "input-and-review",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Use an intact horizontal passage rather than a full page."
+    },
+    {
+      "path": "/images/import-workspace.png",
+      "subject": "A keyboard beside a laptop in a practice space",
+      "purpose": "",
+      "alt": "A keyboard next to a laptop",
+      "source": "https://images.pexels.com/photos/7097814/pexels-photo-7097814.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-man-playing-piano-7097814/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "export-and-import",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide context frame alongside import guidance."
+    },
+    {
+      "path": "/images/bound-pages.png",
+      "subject": "An open music book with visible binding",
+      "purpose": "",
+      "alt": "An open music book with facing pages visible",
+      "source": "https://images.pexels.com/photos/210804/pexels-photo-210804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/music-sheet-page-210804/",
+      "license": "pexels-license",
+      "attribution": "Pixabay via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Keep gutter and both page edges in frame."
+    },
+    {
+      "path": "/images/plan-scores.png",
+      "subject": "Separate scores for different pieces",
+      "purpose": "",
+      "alt": "Separate printed scores",
+      "source": "https://images.pexels.com/photos/6670753/pexels-photo-6670753.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-musical-notes-on-piano-6670753/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "comparison",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Below the comparison, away from price and checkout."
+    },
+    {
+      "path": "/images/source-review.png",
+      "subject": "Detail of sheet music on paper",
+      "purpose": "",
+      "alt": "Printed music notation on paper",
+      "source": "https://images.pexels.com/photos/4146641/pexels-photo-4146641.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/musical-notes-on-white-paper-4146641/",
+      "license": "pexels-license",
+      "attribution": "César Guillotel via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "how-it-reads",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set alongside the method explanation."
+    },
+    {
+      "path": "/images/support-passage.png",
+      "subject": "A pencil resting on a score",
+      "purpose": "",
+      "alt": "A pencil resting on printed music",
+      "source": "https://images.pexels.com/photos/7802291/pexels-photo-7802291.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-guitar-beside-sheet-music-7802291/",
+      "license": "pexels-license",
+      "attribution": "Pavel Danilyuk via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "message-details",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "One small detail after the form."
+    },
+    {
+      "path": "/images/entities/pages-per-job.svg",
+      "subject": "Pages per job",
+      "purpose": "",
+      "alt": "Pages per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pages-per-job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pages-per-month.svg",
+      "subject": "Pages per month",
+      "purpose": "",
+      "alt": "Pages per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pages-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-per-batch.svg",
+      "subject": "Files per batch",
+      "purpose": "",
+      "alt": "Files per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "files-per-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#f5f7fa;--surface:#ffffff;--text:#1a2640;--accent:#245699;--secondary:#203658;--stage:#203658;--measure:#ffca55;--field-edge:#576a85;--mute:#4c5d76;--soft:#e4edf8;--heading:'Bricolage Grotesque',sans-serif;--body:'Public Sans',sans-serif;--gutter:clamp(16px,4vw,32px);--section:64px;--group:24px;--radius:12px}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:17px/1.55 var(--body)}.container{max-width:1200px;padding-inline:var(--gutter);margin-inline:auto}h1,h2,h3,.lead{text-wrap:balance}h1,h2,h3{font-family:var(--heading);line-height:1.06;margin:0}h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.025em}h2{font-size:32px}h3{font-size:22px}p,li,figcaption{text-wrap:pretty;overflow-wrap:anywhere}small,figcaption{font-size:14px}.reading{max-width:72ch;margin-inline:auto}.stage{background:var(--stage);color:white}.workbench{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}.review{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--group)}.review img,.review canvas{display:block;max-width:100%;height:auto}.review [aria-current=true]{background:var(--measure);color:var(--text)}button,input,select,textarea{font:inherit}button,.button,.pick,input:not([type=file],[type=checkbox],[type=range]),select,textarea{min-height:48px;border:2px solid var(--field-edge);border-radius:8px;padding:8px 14px;background:#fff;color:var(--text);max-width:100%}button,.button,.pick{cursor:pointer;font-weight:700}a.button,.pick{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.pick{min-inline-size:160px}button:hover,.button:hover,.pick:hover{background:var(--soft)}button:active,.button:active,.pick:active{background:#ccd9ea}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#1e487e}.primary:active{background:#153152}button[aria-disabled=true],button:disabled,.primary[aria-disabled=true],.primary:disabled,input:disabled,select:disabled,textarea:disabled{background:var(--soft);color:var(--mute);border-color:var(--field-edge)}:is(input:not([type=file],[type=range]),select,textarea):not(:disabled):hover{border-color:var(--secondary)}:is(button,a,input,select,textarea,summary):focus-visible,.drop:has(input[type=file]:focus-visible) .pick{outline:3px solid var(--accent);outline-offset:3px}.stage a:focus-visible{outline-color:var(--measure)}.workbench a:focus-visible{outline-color:var(--accent)}a{color:inherit;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}.text-action{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}.drop{position:relative;border:2px dashed var(--field-edge);border-radius:8px}.drop input[type=file]{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}.drop.is-dragover{border-style:solid;border-color:var(--accent);background:#deebfa}.drop.is-dragover .pick{border-color:#153152;background:#1e487e;color:white}select{appearance:none;padding-inline-end:44px}.select-wrap{position:relative}.select-wrap::after{content:'';border:solid currentColor;border-width:0 2px 2px 0;padding:4px;transform:rotate(45deg);position:absolute;right:18px;top:17px;pointer-events:none}input[type=checkbox]{accent-color:var(--accent)}button.hand[aria-pressed=true],button.play[aria-pressed=true]{color:var(--secondary);background:#deebfa;border-color:var(--accent)}input[type=range]{appearance:none;min-height:44px;max-width:100%;background:none;--thumb:var(--accent);--thumb-edge:2px}input[type=range]:hover{--thumb-edge:4px}input[type=range]:active{--thumb:#153152}input[type=range]:disabled{--thumb:#70829a;--thumb-edge:2px;opacity:.65}input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--field-edge);border-radius:4px}input[type=range]::-moz-range-track{height:4px;background:var(--field-edge);border-radius:4px}input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;border:var(--thumb-edge) solid var(--secondary);border-radius:50%;background:var(--thumb)}input[type=range]::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border:var(--thumb-edge) solid var(--secondary);border-radius:50%;background:var(--thumb)}progress{appearance:none;display:block;width:100%;height:12px;border:0;border-radius:8px;background:var(--soft);color:var(--accent)}progress::-webkit-progress-bar{background:var(--soft);border-radius:8px}progress::-webkit-progress-value{background:var(--accent);border-radius:8px}progress::-moz-progress-bar{background:var(--accent);border-radius:8px}progress:indeterminate{outline:2px solid var(--field-edge);outline-offset:2px}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--field-edge);padding:12px;font-variant-numeric:tabular-nums}.table-wrap{max-inline-size:100%;overflow-x:auto}[data-state=result-paused] .review[data-enter=true],[data-state=result-playing] .review[data-enter=true]{animation:arrive .18s ease-out both}@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(max-width:759px){.review{grid-template-columns:minmax(0,1fr);gap:12px}.pick{width:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "single-page",
-    "ordered-pages",
-    "score-batch"
+    "executableCapabilityIds": [
+      "single-page",
+      "ordered-pages",
+      "score-batch"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
   "ogImage": "/images/practice-page.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Piano scores",
-    "links": [
-      {
-        "label": "Converter",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Site and support",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
+    {
+      "title": "Piano scores",
+      "links": [
+        {
+          "label": "Converter",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Site and support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "An independent site run by its owner."
 }

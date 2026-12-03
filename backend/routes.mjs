@@ -12,7 +12,6 @@ const pausedPayments = new Map([
   ['/api/pay/portal', ['GET', 'POST']],
   ['/api/pay/webhook', ['POST']],
   ['/api/pay/return', ['GET']],
-  ['/api/pay/plan', ['GET']],
 ]);
 
 // This release intentionally does not transact or issue sessions. These routes
@@ -33,6 +32,11 @@ export async function apiRoute(request, env, url) {
     if ((origin && origin !== url.origin) || request.headers.get('Sec-Fetch-Site') === 'cross-site') return error('invalid_origin', 403);
     return json({ ok: true });
   }
+  if (pathname === '/api/pay/plan') return allow('GET') ?? json({
+    paid: false, plan: null,
+    limits: { pages_per_job: 1, files_per_batch: 1, max_input_mb: 15, metered_units_per_month: 0 },
+    used: { pages: 0 }, remaining: null, reset_at: null,
+  });
   const paymentMethods = pausedPayments.get(pathname);
   if (paymentMethods) return allow(...paymentMethods) ?? (method === 'GET' && isNavigation(request) && pathname !== '/api/pay/config' && pathname !== '/api/pay/plan' ? redirect('/pricing/') : unavailable());
   if (pathname === '/api/exports') return allow('POST') ?? error('sign_in_required', 401);

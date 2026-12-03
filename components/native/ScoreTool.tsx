@@ -27,6 +27,8 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
   const raw = useRef<HTMLCanvasElement | null>(null);
   const job = useRef<AbortController | null>(null);
   const ticket = useRef(0);
+  const pending = useRef<Promise<HTMLCanvasElement> | null>(null);
+  const selectedPage = useRef(1);
   const opened = useRef<ScoreSource | null>(null);
   useEffect(() => () => { ticket.current++; job.current?.abort(); opened.current?.close(); }, []);
   const busy = stage === 'loading' || stage === 'reading';
@@ -36,16 +38,22 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     setPicture(raster.current.toDataURL('image/png'));
   }
   async function select(s: ScoreSource, n: number, token: number) {
-    const c = await s.draw(n);
+    selectedPage.current = n;
+    setPage(n); setRotation(0);
+    const render = s.draw(n);
+    pending.current = render;
+    const c = await render;
     if (token !== ticket.current) return;
     raw.current = c;
-    setPage(n); setRotation(0); show(c, 0); setStage('ready');
+    show(c, 0);
+    if (!job.current) setStage('ready');
   }
   function resetReading() { setResult(undefined); setMeasure(1); setMessage(''); }
   async function load(file?: File) {
     if (!file) return;
     const token = ++ticket.current;
     job.current?.abort(); opened.current?.close(); opened.current = null;
+    job.current = null; pending.current = null;
     raw.current = raster.current = null;
     setSource(undefined); setPicture(''); resetReading(); setStage('loading');
     try {
@@ -56,7 +64,8 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     } catch { if (token === ticket.current) setStage('error'); }
   }
   async function switchPage(n: number) {
-    if (!source || busy || n === page) return;
+    if (!source || n === selectedPage.current) return;
+    job.current?.abort(); job.current = null;
     const token = ++ticket.current;
     raw.current = raster.current = null;
     setPicture(''); resetReading(); setStage('loading');
@@ -64,20 +73,25 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     catch { if (token === ticket.current) setStage('error'); }
   }
   async function convert() {
-    if (busy) return;
-    if (!raster.current) { choose.current?.focus(); return; }
+    if (job.current) return;
+    if (!pending.current) { choose.current?.focus(); return; }
+    const token = ticket.current;
+    const n = selectedPage.current;
+    const render = pending.current;
     const controller = new AbortController();
     job.current = controller;
     resetReading(); setStage('reading');
     try {
-      const reading = await nativeCapabilityRunners[operation](raster.current, page, controller.signal);
+      const canvas = raster.current ?? await render;
+      if (controller.signal.aborted || token !== ticket.current) return;
+      const reading = await nativeCapabilityRunners[operation](canvas, n, controller.signal);
       if (!controller.signal.aborted) { setResult(reading); setStage('complete'); }
     } catch { if (!controller.signal.aborted) setStage('error'); }
     finally { if (job.current === controller) job.current = null; }
   }
   function cancel() {
-    if (stage === 'loading') { ++ticket.current; opened.current?.close(); opened.current = null; setSource(undefined); }
-    job.current?.abort(); setStage(raster.current ? 'ready' : 'empty');
+    if (stage === 'loading') { ++ticket.current; opened.current?.close(); opened.current = null; pending.current = null; setSource(undefined); }
+    job.current?.abort(); job.current = null; setStage(raster.current ? 'ready' : opened.current ? 'loading' : 'empty');
     requestAnimationFrame(() => (raster.current ? primary.current : choose.current)?.focus());
   }
   function download() {
@@ -108,9 +122,11 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
       <button ref={choose} className="score-choose" type="button" onClick={() => picker.current?.click()}>{source ? t.changeFile : t.choose}</button>
       {!source && <p>{t.formats}</p>}
     </div>
-    {picture && <div className="score-source"><div className="score-preview"><img src={picture} alt={t.preview}/></div>
-    {source && source.pages > 1 && <label>{t.page} <select data-page-picker value={page} disabled={busy} onChange={e => void switchPage(Number(e.target.value))}>{Array.from({ length: source.pages }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}<details><summary>{t.options}</summary><button type="button" disabled={busy} onClick={() => { if (!raw.current) return; const n = (rotation + 1) % 4; setRotation(n); show(raw.current, n); resetReading(); setStage('ready'); }}>{t.rotate}</button></details></div>}
-    <button className="score-primary" type="button" data-tool-action="run" data-tool-primary ref={primary} aria-disabled={!picture || busy} onClick={() => void convert()}>{busy ? (stage === 'loading' ? t.loading : t.reading) : picture ? t.run : t.wait}</button>
+    {source && <div className="score-source">
+      {source.pages > 1 && <label>{t.page} <select data-page-picker value={page} onChange={e => void switchPage(Number(e.target.value))}>{Array.from({ length: source.pages }, (_, i) => <option key={i} value={i + 1}>Page {i + 1}</option>)}</select></label>}
+      {picture && <><div className="score-preview"><img src={picture} alt={t.preview}/></div><details><summary>{t.options}</summary><button type="button" disabled={busy} onClick={() => { if (!raw.current) return; const n = (rotation + 1) % 4; setRotation(n); show(raw.current, n); resetReading(); setStage('ready'); }}>{t.rotate}</button></details></>}
+    </div>}
+    <button className="score-primary" type="button" data-tool-action="run" data-tool-primary ref={primary} aria-disabled={!source || stage === 'reading' || stage === 'error'} onClick={() => void convert()}>{stage === 'reading' ? t.reading : source ? t.run : stage === 'loading' ? t.loading : t.wait}</button>
     {!busy && !result && <p className="score-result-hint">{t.resultHint}</p>}
     {busy && <div className="score-progress"><p role="status">{stage === 'loading' ? t.loading : t.reading}</p><progress aria-label={stage === 'loading' ? t.loading : t.reading} max={2} value={stage === 'loading' ? 0 : 1}/><button type="button" onClick={cancel}>{t.cancel}</button></div>}
     {stage === 'error' && <p role="alert" data-tool-error>{t.invalid}</p>}
