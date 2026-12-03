@@ -12,11 +12,33 @@ function canvas(w: number, h: number) {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
   return { c, ctx };
 }
+export const isPdf = (file: File) => /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+async function startPdf() {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
+  const worker = pdfjs.PDFWorker.create({});
+  try {
+    await worker.promise;
+    return { pdfjs, worker };
+  } catch (error) {
+    worker.destroy();
+    throw error;
+  }
+}
+
+// Keep one worker warm for this tab. Each loading task still owns and releases
+// its own document, so changing files does not restart the PDF engine.
+let pdfEngine: ReturnType<typeof startPdf> | undefined;
+export function preloadPdf() {
+  return pdfEngine ??= startPdf().catch(error => {
+    pdfEngine = undefined;
+    throw error;
+  });
+}
 export async function openScore(file: File): Promise<ScoreSource> {
-  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
-    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
-    const task = pdfjs.getDocument({ data: await file.arrayBuffer(), cMapUrl: '/pdfjs/cmaps/', standardFontDataUrl: '/pdfjs/standard_fonts/', wasmUrl: '/pdfjs/wasm/' });
+  if (isPdf(file)) {
+    const [{ pdfjs, worker }, data] = await Promise.all([preloadPdf(), file.arrayBuffer()]);
+    const task = pdfjs.getDocument({ data, worker, cMapUrl: '/pdfjs/cmaps/', standardFontDataUrl: '/pdfjs/standard_fonts/', wasmUrl: '/pdfjs/wasm/' });
     try {
       const doc = await task.promise;
       return { name: file.name, pages: doc.numPages, close: () => { void task.destroy().catch(() => {}); }, async draw(page) {

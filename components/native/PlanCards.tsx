@@ -24,9 +24,10 @@ export function PlanCards({ items, yearlyNote, free, t }: { items: Item[]; yearl
       {Array.from(tiers, ([title, variants]) => {
         const item = variants[yearly && variants.length > 1 ? 1 : 0];
         const display = /^(\$[\d.,]*\d)([^.]*?(?:\$\d+\.\d+ yearly)?)(?:\.\s+)(.+)$/.exec(item.body);
+        const annual = yearly && display?.[2].match(/billed (\$[\d.,]+) yearly/);
         return <article key={title} className="plan-tile">
           <h3>{title}</h3>
-          {display ? <><p className="plan-benefit"><CopyText text={display[3]}/></p><p className="plan-price"><strong>{display[1]}</strong>{display[2] && <> {display[2].trim()}</>}</p></> : <p><CopyText text={item.body}/></p>}
+          {display ? <><p className="plan-benefit"><CopyText text={display[3]}/></p><p className="plan-price"><strong>{annual?.[1] ?? display[1]}</strong>{annual ? <> yearly <small>({display[1]} a month equivalent)</small></> : display[2] && <> {display[2].trim()}</>}</p></> : <p><CopyText text={item.body}/></p>}
           {variants.length === 1 && free && <a className="score-button" href={free.href}>{free.label}</a>}
           {variants.length > 1 && <p className="plan-availability">{t.billingNotAvailable}</p>}
         </article>;
