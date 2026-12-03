@@ -136,7 +136,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
           <input type="checkbox" data-page-pick={number} checked={score.picks.includes(number)} disabled={score.picks.length >= 20 && !score.picks.includes(number)} onChange={() => toggle(score.id, number)}/> Page {number}
         </label>)}</div>
       </fieldset>)}
-      <button type="button" data-tool-primary data-tool-action="run" className="score-primary" disabled={!ready || busy || complete} onClick={() => void run()}>{batch ? 'Review scores' : 'Review selected pages'}</button>
+      <button type="button" data-tool-primary data-tool-action="primary" className="score-primary" disabled={!ready || busy || complete} onClick={() => void run()}>{batch ? 'Review scores' : 'Review selected pages'}</button>
       <p role="status">{status}</p>
       {progress !== undefined && <div><progress aria-label="Selected pages reviewed" value={progress} max={total}/><button type="button" onClick={() => abort.current?.abort()}>Cancel review</button></div>}
       {error && <p role="alert" data-tool-error>{error}</p>}
