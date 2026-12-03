@@ -4,8 +4,8 @@
   "description": "Convert a printed score photo or one scanned PDF page to editable MIDI. Check the score, listen to each hand, and download the full page without an account.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f5f7fa",
-  "theme_color": "#f5f7fa",
+  "background_color": "#121211",
+  "theme_color": "#121211",
   "icons": [
     {
       "src": "/favicon.svg",
