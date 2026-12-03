@@ -12,11 +12,13 @@ function canvas(w: number, h: number) {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
   return { c, ctx };
 }
+export const isPdf = (file: File) => /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+export const preloadPdf = () => import('pdfjs-dist/legacy/build/pdf.mjs');
 export async function openScore(file: File): Promise<ScoreSource> {
-  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
-    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  if (isPdf(file)) {
+    const [pdfjs, data] = await Promise.all([preloadPdf(), file.arrayBuffer()]);
     pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
-    const task = pdfjs.getDocument({ data: await file.arrayBuffer(), cMapUrl: '/pdfjs/cmaps/', standardFontDataUrl: '/pdfjs/standard_fonts/', wasmUrl: '/pdfjs/wasm/' });
+    const task = pdfjs.getDocument({ data, cMapUrl: '/pdfjs/cmaps/', standardFontDataUrl: '/pdfjs/standard_fonts/', wasmUrl: '/pdfjs/wasm/' });
     try {
       const doc = await task.promise;
       return { name: file.name, pages: doc.numPages, close: () => { void task.destroy().catch(() => {}); }, async draw(page) {
