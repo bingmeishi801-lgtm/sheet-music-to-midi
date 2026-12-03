@@ -4,11 +4,11 @@ import { uiStringsFor } from '../../lib/ui-strings';
 import { ContactForm } from './ContactForm';
 import { CopyText } from './CopyText';
 
-export function ContactPage({ config, content }: NativeRouteProps) {
+export function ContactPage({ config, content , route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return <>
-    <SiteHeader config={config}/>
-    <main id="main" className="score-inner contact-page">
+    <SiteHeader config={config} currentPath={route.path}/>
+    <main id="main" tabIndex={-1} className="score-inner contact-page">
       <header className="inner-heading"><h1>{content.h1}</h1><p className="lead"><CopyText text={content.heroText}/></p></header>
       <div className="contact-workspace">
         <ContactForm t={t}/>

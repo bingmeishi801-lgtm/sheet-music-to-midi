@@ -1,11 +1,8 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 import { chromeStrings as t } from '../../lib/ui-strings';
 
-export function SiteHeader({config}: {config: SiteConfig}) {
-  const path = (usePathname() || '/').replace(/\/$/, '') || '/';
+export function SiteHeader({config, currentPath}: {config: SiteConfig; currentPath?: string}) {
+  const path = (currentPath || '/').replace(/\/$/, '') || '/';
   return <><a className="score-skip" href="#main">{t.skip}</a><header className="score-header"><div className="score-wrap score-bar">
     <a className="score-brand" href="/">{config.brandLogo && <img src={config.brandLogo} alt="" width="36" height="36" />}{config.brandName}</a>
     <nav aria-label={t.main}>{config.nav.map(link => <a key={link.href} href={link.href} aria-current={(link.href.replace(/\/$/, '') || '/') === path ? 'page' : undefined}>{link.label}</a>)}</nav>

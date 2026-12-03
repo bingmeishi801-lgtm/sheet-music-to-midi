@@ -109,7 +109,7 @@ body{margin:0;color:var(--score-ink);font-family:system-ui,sans-serif;font-size:
 .score-stage .score-tool{background:#f5f7fa;color:#1a2640;border:1px solid #576a85;border-radius:12px;padding:clamp(12px,2.5vw,24px);min-width:0}
 .score-stage .score-drop{background:#fff;border:2px dashed #576a85;border-radius:8px;padding:clamp(16px,3vw,24px);display:grid;justify-items:center;text-align:center;gap:8px;align-content:center}
 .score-stage .score-drop.is-dragging{background:#dce9fa;border-color:var(--score-accent)}
-.score-stage .score-tool .score-choose:not(:hover):not(:active){background:#fff;color:#245699}
+.score-stage .score-drop.has-file .score-choose:not(:hover):not(:active){background:#fff;color:#245699}
 .score-stage .score-primary:not([aria-disabled=true]){background:var(--score-accent);color:#fff}
 .score-stage .score-primary:not([aria-disabled=true]):hover{background:#1b467f}
 .score-stage .score-primary:not([aria-disabled=true]):active{background:#133360}
@@ -140,3 +140,6 @@ body{margin:0;color:var(--score-ink);font-family:system-ui,sans-serif;font-size:
   .score-transport>.score-hands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 0 100%;order:1}
   .score-tool .score-hands button{padding-inline:4px;white-space:normal;font-size:.875rem;min-height:44px}
 }
+
+.score-result-hint{margin:0;font-size:.875rem}
+@media(max-width:700px){.score-header>div{flex-wrap:nowrap;justify-content:space-between}.score-header .score-brand{max-width:62%;line-height:1.15}.score-header .score-brand img{flex:none}.score-header nav{flex:none}}

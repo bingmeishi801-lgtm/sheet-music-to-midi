@@ -4,9 +4,9 @@ import type { NativeRouteProps } from './registry';
 import { CopyText } from './CopyText';
 import { PlanCards } from './PlanCards';
 
-export function PricingPage({ config, content }: NativeRouteProps) {
+export function PricingPage({ config, content , route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  return <><SiteHeader config={config}/><main id="main-content" className="score-inner pricing-page">
+  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" tabIndex={-1} className="score-inner pricing-page">
     <header className="inner-heading"><h1>{content.h1}</h1><p className="lead"><CopyText text={content.heroText}/></p></header>
     {content.sections.map(section => <section className="pricing-section" id={section.id} key={section.id}>
       <h2>{section.title}</h2>

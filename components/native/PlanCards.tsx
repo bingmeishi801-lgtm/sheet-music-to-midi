@@ -28,7 +28,6 @@ export function PlanCards({ items, yearlyNote, free, t }: { items: Item[]; yearl
           <h3>{title}</h3>
           {display ? <><p className="plan-benefit"><CopyText text={display[3]}/></p><p className="plan-price"><strong>{display[1]}</strong>{display[2] && <> {display[2].trim()}</>}</p></> : <p><CopyText text={item.body}/></p>}
           {variants.length === 1 && free && <a className="score-button" href={free.href}>{free.label}</a>}
-          {variants.length > 1 && <p className="plan-availability">{t.billingNotAvailable}</p>}
         </article>;
       })}
     </div>

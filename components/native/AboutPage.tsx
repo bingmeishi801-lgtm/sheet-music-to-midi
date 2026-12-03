@@ -2,8 +2,8 @@ import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import type { NativeRouteProps } from './registry';
 import { CopyText } from './CopyText';
 
-export function AboutPage({ config, content }: NativeRouteProps) {
-  return <><SiteHeader config={config}/><main id="main-content" className="score-inner about-page">
+export function AboutPage({ config, content , route }: NativeRouteProps) {
+  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" tabIndex={-1} className="score-inner about-page">
     <header className="inner-heading"><h1>{content.h1}</h1><p className="lead"><CopyText text={content.heroText}/></p></header>
     <div className="about-flow">{content.sections.map(section => <section key={section.id} id={section.id} className={section.items?.length ? 'about-workflow' : 'about-detail'}>
       <div><h2>{section.title}</h2><p><CopyText text={section.body}/></p></div>
