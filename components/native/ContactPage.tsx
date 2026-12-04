@@ -15,8 +15,9 @@ export function ContactPage({ config, content }: NativeRouteProps) {
         <div className="contact-notes">{content.sections?.map(section => <section key={section.id} id={section.id}>
           <h2>{section.title}</h2><p><CopyText text={section.body}/></p>
           {section.items?.length ? <ul>{section.items.map(item => <li key={item.title}><strong>{item.title}</strong> <CopyText text={item.body}/></li>)}</ul> : null}
-        </section>)}<a href="/">{t.converterLink}</a></div>
+        </section>)}</div>
       </div>
+      <a className="contact-return" href="/">{t.converterLink}</a>
     </main>
     <SiteFooter config={config}/>
   </>;

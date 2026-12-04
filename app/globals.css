@@ -92,6 +92,9 @@ body{margin:0;color:var(--score-ink);font-family:system-ui,sans-serif;font-size:
 .score-guide>section,.score-guide>div,.terms-folio p{max-width:72ch;margin-inline:auto}
 .score-guide li+li{margin-top:.55em}
 .pricing-table-scroll{min-width:0;max-width:100%;overflow-x:auto}
+.pricing-page p,.pricing-page .inner-heading .lead{max-inline-size:55ch}
+@media(min-width:1200px){.score-inner.pricing-page{max-width:1400px}}
+.contact-return{display:inline-flex;align-items:center;min-height:24px;margin-block-start:24px}
 @media(max-width:420px){.pricing-table-scroll table{min-width:0;width:100%;table-layout:fixed}.pricing-table-scroll th,.pricing-table-scroll td{padding-inline:6px;overflow-wrap:anywhere}.pricing-table-scroll th:first-child{width:44%}}
 
 /* The approved score comp uses blue for file and conversion actions. */
