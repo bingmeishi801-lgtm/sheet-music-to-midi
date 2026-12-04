@@ -20,6 +20,7 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
   const [result, setResult] = useState<Reading>();
   const [measure, setMeasure] = useState(1);
   const [message, setMessage] = useState('');
+  const [exampleError, setExampleError] = useState('');
   const [drag, setDrag] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const choose = useRef<HTMLButtonElement>(null);
@@ -53,6 +54,7 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
   function resetReading() { setResult(undefined); setMeasure(1); setMessage(''); }
   async function load(file?: File) {
     if (!file) return;
+    setExampleError('');
     const token = ++ticket.current;
     job.current?.abort(); opened.current?.close(); opened.current = null;
     job.current = null; pending.current = null;
@@ -65,6 +67,25 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
       await select(s, 1, token);
     } catch { if (token === ticket.current) setStage('error'); }
   }
+  async function loadExample() {
+    setExampleError('');
+    const token = ticket.current;
+    try {
+      const response = await fetch('/examples/minuet-in-g.png');
+      if (!response.ok) throw new Error();
+      const image = await response.blob();
+      if (token !== ticket.current || !picker.current) return;
+      const files = new DataTransfer();
+      files.items.add(new File([image], 'minuet-in-g.png', { type: 'image/png' }));
+      picker.current.files = files.files;
+      await load(files.files[0]);
+    } catch {
+      if (token === ticket.current) {
+        setExampleError('Could not load the example score. Try again or choose a file.');
+      }
+    }
+  }
+
   async function switchPage(n: number) {
     if (!source || n === selectedPage.current) return;
     job.current?.abort(); job.current = null;
@@ -135,10 +156,15 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     {result && <div data-tool-result data-tool-output data-state="success" className="score-result"><div className="score-result-heading"><div><p role="status">{t.complete}</p><h3>{t.review}</h3></div><button type="button" data-tool-download onClick={download}>{t.download}</button></div><div className="score-review-grid">
       {selected && <figure className="score-crop" data-source-measure={selected.number}>
         <canvas ref={crop} aria-hidden="true"/>
-        <figcaption>{t.page} {selected.page}, {t.measure.toLowerCase()} {selected.number}</figcaption>
+        <figcaption>{t.page} {selected.page}, {t.measure} {selected.number}</figcaption>
         {selected.count === 0 && <p>{t.noMeasureNotes}</p>}
       </figure>}
       <div><p className="score-review-note">{t.uncertain}</p><ScorePlayback reading={result} measure={measure} onMeasure={setMeasure} strings={t}/></div>
     </div><p role="status">{message}</p></div>}
+    <div>
+      <button className="score-choose" type="button" data-shipsite-example aria-controls="score-file" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
+      {exampleError && <p role="alert" data-tool-error>{exampleError}</p>}
+      <p className="score-result-hint">Minuet in G major (BWV Anh. 114), Christian Petzold. <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
+    </div>
   </section>;
 }

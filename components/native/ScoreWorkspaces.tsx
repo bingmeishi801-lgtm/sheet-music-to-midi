@@ -1,13 +1,29 @@
 'use client';
 
+import { zipSync } from 'fflate';
+import { encodeMidi } from '../../lib/score/midi.mjs';
 import { useEffect, useRef, useState } from 'react';
-import { openScore, runReading, type Reading, type ScoreSource } from '../../lib/score/browser';
+import { openScore, runReading, type Reading, type ScoreNote, type ScoreSource } from '../../lib/score/browser';
 import { scoreStrings } from '../../lib/ui-strings';
 import { ScorePlayback } from './ScorePlayback';
 
 type Mode = 'ordered-pages' | 'score-batch';
 type Page = { number: number; reading: Reading; canvas: HTMLCanvasElement };
 type Score = { id: number; source: ScoreSource; picks: number[]; pages: Page[] };
+
+function midiName(source: ScoreSource) {
+  return `${source.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N} ._-]/gu, '_').slice(0, 100) || 'score'}.mid`;
+}
+
+function encodeScore(score: Score) {
+  let duration = 0;
+  const notes: ScoreNote[] = [];
+  for (const { reading } of score.pages) {
+    for (const note of reading.notes) notes.push({ ...note, start: note.start + duration });
+    duration += reading.duration;
+  }
+  return encodeMidi(notes, duration);
+}
 
 function PageReview({ page }: { page: Page }) {
   const [measure, setMeasure] = useState(1);
@@ -32,6 +48,7 @@ function PageReview({ page }: { page: Page }) {
 
 export function ScoreWorkspace({ mode }: { mode: Mode }) {
   const batch = mode === 'score-batch';
+  const pageLimit = batch ? 20 : 10;
   const title = batch ? 'Score batch' : 'Ordered pages';
   const [open, setOpen] = useState(false);
   const [scores, setScores] = useState<Score[]>([]);
@@ -82,11 +99,12 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     if (failed) setError(batch ? 'One or more scores could not be opened. Choose readable JPG, PNG or PDF files up to 15 MB.' : 'Choose an unlocked PDF up to 15 MB.');
   }
 
-  function toggle(id: number, page: number) {
+  function pick(id: number, page: number, checked: boolean) {
     setStatus(''); setError('');
     setScores(current => current.map(score => {
       if (score.id !== id) return score;
-      const picks = score.picks.includes(page) ? score.picks.filter(n => n !== page) : [...score.picks, page].sort((a,b) => a-b);
+      if (checked === score.picks.includes(page) || (checked && score.picks.length >= pageLimit)) return score;
+      const picks = checked ? [...score.picks, page].sort((a,b) => a-b) : score.picks.filter(n => n !== page);
       return { ...score, picks, pages: score.pages.filter(item => picks.includes(item.number)) };
     }));
   }
@@ -120,11 +138,41 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     }
   }
 
+  function download() {
+    if (!complete || busy) return;
+    try {
+      let bytes: Uint8Array<ArrayBuffer>;
+      let name: string;
+      if (batch) {
+        const files: Record<string, Uint8Array> = Object.create(null);
+        for (const score of scores) {
+          const original = midiName(score.source);
+          let entry = original;
+          for (let i = 2; Object.hasOwn(files, entry); i++) entry = `${original.slice(0, -4)}-${i}.mid`;
+          files[entry] = encodeScore(score);
+        }
+        bytes = new Uint8Array(zipSync(files));
+        name = 'scores.zip';
+      } else {
+        bytes = encodeScore(scores[0]);
+        name = midiName(scores[0].source);
+      }
+      const url = URL.createObjectURL(new Blob([bytes], { type: batch ? 'application/zip' : 'audio/midi' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 15_000);
+      setError('');
+    } catch {
+      setError('The download could not be created. Please try again.');
+    }
+  }
+
   return <details className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>{title}</summary>
     <section className="score-tool" aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
-      <p>{batch ? 'Choose up to five scores and review each separately.' : 'Choose pages from one PDF. Ordered export follows the source page order.'}</p>
-      <p data-shipsite-plan>Review runs on this device. Paid downloads are not available at launch.</p>
+      <p>{batch ? 'Choose up to five scores per batch and up to 20 pages per score.' : 'Choose up to 10 pages from one PDF. Ordered export follows the source page order.'}</p>
       <div className="score-drop" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void add(Array.from(event.dataTransfer.files)); }}>
         <input hidden type="file" multiple={batch} accept={batch ? '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png' : '.pdf,application/pdf'} data-tool-input="source" aria-label={batch ? 'Add scores' : 'Choose PDF'} ref={input} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }}/>
         <button type="button" disabled={busy} onClick={() => input.current?.click()}>{batch ? 'Add scores' : scores.length ? 'Change PDF' : 'Choose PDF'}</button>
@@ -133,7 +181,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
         <legend>{score.source.name}</legend>
         {batch && <button type="button" onClick={() => { discard(score); setScores(current => current.filter(item => item.id !== score.id)); setStatus(''); setError(''); }}>Remove score</button>}
         <div>{Array.from({ length: score.source.pages }, (_, index) => index + 1).map(number => <label key={number}>
-          <input type="checkbox" data-page-pick={number} checked={score.picks.includes(number)} disabled={score.picks.length >= 20 && !score.picks.includes(number)} onChange={() => toggle(score.id, number)}/> Page {number}
+          <input type="checkbox" data-page-pick={number} checked={score.picks.includes(number)} disabled={score.picks.length >= pageLimit && !score.picks.includes(number)} onChange={event => pick(score.id, number, event.currentTarget.checked)}/> Page {number}
         </label>)}</div>
       </fieldset>)}
       <button type="button" data-tool-primary data-tool-action="primary" className="score-primary" disabled={!ready || busy || complete} onClick={() => void run()}>{batch ? 'Review scores' : 'Review selected pages'}</button>
@@ -143,6 +191,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
       {shown && review && <div className="score-result" data-tool-output data-tool-result data-state={complete ? 'success' : 'partial'}>
         {batch && <div className="score-review-actions">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => setActive({ id: score.id, page: 0 })}>{score.source.name}</button>)}</div>}
         <div className="score-review-actions">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => setActive({ id: review.id, page: page.number })}>Page {page.number}</button>)}</div>
+        {complete && !busy && <button type="button" data-tool-download onClick={download}>{batch ? 'Download ZIP' : 'Download MIDI'}</button>}
         {open && <PageReview key={`${review.id}:${shown.number}`} page={shown}/>}
       </div>}
     </section>

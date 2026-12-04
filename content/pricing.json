@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI Pricing",
   "description": "Compare free, Practice, and Repertoire plans for converting printed piano scores. See page allowances, batch limits, and monthly or annual billing.",
   "h1": "Sheet Music to MIDI pricing",
-  "heroText": "Try the converter with a page, work through longer pieces with Practice, or prepare a library of scores with Repertoire.",
+  "heroText": "Downloads are free during launch and run on this device. Practice and Repertoire are coming soon.",
   "ctas": [
     {
       "label": "Convert a page for free",
@@ -41,9 +41,9 @@
     {
       "id": "comparison",
       "title": "Plan limits",
-      "body": "Both paid plans accept input files up to 15 MB, on either billing period.",
+      "body": "Ordered pages and Score batch accept input files up to 15 MB each. The job limits below apply during launch.",
       "table": {
-        "caption": "Paid conversion allowances",
+        "caption": "Job limits and future plan allowances",
         "columns": [
           "Allowance",
           "Practice",
@@ -54,14 +54,22 @@
             "cells": [
               "Pages per job",
               "10",
-              "20"
+              "—"
             ],
             "recordKey": "pages-per-job",
             "observedAt": "2026-12-02T17:51:13.227Z"
           },
           {
             "cells": [
-              "Pages per month",
+              "Pages per score",
+              "—",
+              "20"
+            ],
+            "recordKey": "pages-per-score"
+          },
+          {
+            "cells": [
+              "Pages per month (Applies when paid plans open)",
               "60",
               "200"
             ],
@@ -70,8 +78,8 @@
           },
           {
             "cells": [
-              "Files per batch",
-              "1",
+              "Scores per batch",
+              "—",
               "5"
             ],
             "recordKey": "files-per-batch",
@@ -84,7 +92,7 @@
     {
       "id": "checkout-note",
       "title": "Checkout",
-      "body": "Secure checkout with Stripe."
+      "body": "No account or payment is needed at launch."
     },
     {
       "id": "faq",
@@ -95,7 +103,7 @@
   "faq": [
     {
       "question": "When am I charged?",
-      "answer": "You pay for the billing period you select at checkout. The subscription renews at the end of that period unless canceled."
+      "answer": "There is no charge during launch. When paid plans open, subscriptions will renew at the end of the selected billing period unless canceled."
     },
     {
       "question": "How do I stop renewal?",
@@ -172,7 +180,7 @@
             "name": "When am I charged?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You pay for the billing period you select at checkout. The subscription renews at the end of that period unless canceled."
+              "text": "There is no charge during launch. When paid plans open, subscriptions will renew at the end of the selected billing period unless canceled."
             }
           },
           {
