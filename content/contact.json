@@ -1,0 +1,47 @@
+{
+  "title": "Sheet Music to MIDI Support: Contact",
+  "description": "Write to Sheet Music to MIDI about a score conversion, a feature request, billing, or your data.",
+  "h1": "Contact",
+  "heroText": "Use the form to send a message to the site owner. Leave a reply address so the owner can follow up.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "A few details can help the owner find the issue without asking you to send the whole score.",
+      "items": [
+        {
+          "title": "Wrong notes or timing",
+          "body": "Give the input format, page and measure. Describe what you expected to hear and what the result played instead."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Describe the score or task you could not finish and what result would help."
+        },
+        {
+          "title": "Billing questions",
+          "body": "Include the plan and receipt reference if you have one. See the [plan details](/pricing/) for current allowances."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what information the request concerns. The [privacy notice](/privacy/) explains which details to keep out of the form."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "Score permissions",
+      "body": "The owner cannot supply a score you do not have or grant permission to use someone else's sheet music."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

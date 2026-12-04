@@ -1,0 +1,206 @@
+{
+  "title": "Sheet Music to MIDI Pricing",
+  "description": "Compare free, Practice, and Repertoire plans for converting printed piano scores. See page allowances, batch limits, and monthly or annual billing.",
+  "h1": "Sheet Music to MIDI pricing",
+  "heroText": "Downloads are free during launch and run on this device. Practice and Repertoire are coming soon.",
+  "ctas": [
+    {
+      "label": "Convert a page for free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Save about 17% with yearly billing.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Try converting one printed piano score page with separate playback for each hand."
+        },
+        {
+          "title": "Practice",
+          "body": "$7.99 a month. Review a longer piece by measure before exporting one MIDI in score order."
+        },
+        {
+          "title": "Practice",
+          "body": "$6.66 a month equivalent, billed $79.90 yearly. For pianists who practice year-round."
+        },
+        {
+          "title": "Repertoire",
+          "body": "$14.99 a month. Use batch conversion to prepare lesson scores, then download the MIDI files together as a ZIP."
+        },
+        {
+          "title": "Repertoire",
+          "body": "$12.49 a month equivalent, billed $149.90 yearly. For teachers preparing music across the school year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Plan limits",
+      "body": "Ordered pages and Score batch accept input files up to 15 MB each. The job limits below apply during launch.",
+      "table": {
+        "caption": "Job limits and future plan allowances",
+        "columns": [
+          "Allowance",
+          "Practice",
+          "Repertoire"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages per job",
+              "10",
+              "—"
+            ],
+            "recordKey": "pages-per-job",
+            "observedAt": "2026-12-02T17:51:13.227Z"
+          },
+          {
+            "cells": [
+              "Pages per score",
+              "—",
+              "20"
+            ],
+            "recordKey": "pages-per-score"
+          },
+          {
+            "cells": [
+              "Pages per month (Applies when paid plans open)",
+              "60",
+              "200"
+            ],
+            "recordKey": "pages-per-month",
+            "observedAt": "2026-12-02T17:51:13.227Z"
+          },
+          {
+            "cells": [
+              "Scores per batch",
+              "—",
+              "5"
+            ],
+            "recordKey": "files-per-batch",
+            "observedAt": "2026-12-02T17:51:13.227Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T17:51:13.227Z"
+      }
+    },
+    {
+      "id": "checkout-note",
+      "title": "Checkout",
+      "body": "No account or payment is needed at launch."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Use the date on your receipt when asking about a charge."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "There is no charge during launch. When paid plans open, subscriptions will renew at the end of the selected billing period unless canceled."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "To get help stopping renewal, write through the [billing support form](/contact/) before your next billing date."
+    },
+    {
+      "question": "What if I want a refund?",
+      "answer": "You can request a refund through the contact form. Include your receipt reference and the reason for the request. See the [terms on refund rights](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Practice",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "7.99",
+              "priceCurrency": "USD",
+              "billingDuration": "P1M"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Practice",
+            "price": "79.90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "79.90",
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Repertoire",
+            "price": "14.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "14.99",
+              "priceCurrency": "USD",
+              "billingDuration": "P1M"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Repertoire",
+            "price": "149.90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "149.90",
+              "priceCurrency": "USD",
+              "billingDuration": "P1Y"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no charge during launch. When paid plans open, subscriptions will renew at the end of the selected billing period unless canceled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To get help stopping renewal, write through the billing support form before your next billing date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I want a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can request a refund through the contact form. Include your receipt reference and the reason for the request. See the terms on refund rights."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

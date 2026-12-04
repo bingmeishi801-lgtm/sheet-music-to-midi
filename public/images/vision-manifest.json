@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T21:15:42.891Z",
+  "assets": {
+    "/images/bound-pages.png": {
+      "path": "/images/bound-pages.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#786758",
+        "#887665",
+        "#67584a",
+        "#56483a",
+        "#6e5e51"
+      ],
+      "contentDescription": "An angled close-up of an open music book, with printed piano notation and fingering numbers across two curved pages separated by a dark center fold.",
+      "subjectTags": [
+        "sheet music",
+        "music book",
+        "notation",
+        "pages",
+        "close-up"
+      ],
+      "composition": "texture",
+      "textDensity": "heavy",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "305ed64e527c7963f7f6fb4a3ca20d0e"
+    },
+    "/images/import-workspace.png": {
+      "path": "/images/import-workspace.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#74726a",
+        "#9b9b97",
+        "#aaaaa6",
+        "#888884",
+        "#36342c"
+      ],
+      "contentDescription": "A person wearing a black knit cap plays an electronic keyboard, while another person sits beside a desk with a laptop and speakers in the background.",
+      "subjectTags": [
+        "keyboard",
+        "people",
+        "practice",
+        "laptop",
+        "speakers",
+        "interior"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "453d54b6ac3e044a6292f0261c0526c3"
+    },
+    "/images/page-details.png": {
+      "path": "/images/page-details.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#878685",
+        "#999796",
+        "#080808",
+        "#494744",
+        "#696664"
+      ],
+      "contentDescription": "An angled close-up of printed musical notation resting above black and white piano keys, with selective focus across the page.",
+      "subjectTags": [
+        "sheet music",
+        "piano keys",
+        "notation",
+        "paper",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "0ca0270ba62b8507d27d621202c34fa2"
+    },
+    "/images/plan-scores.png": {
+      "path": "/images/plan-scores.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#a3a7ac",
+        "#989da2",
+        "#94999c",
+        "#9da2a5",
+        "#151618"
+      ],
+      "contentDescription": "An open book of printed sheet music on an electronic keyboard's music stand, with keys and a digital display visible below.",
+      "subjectTags": [
+        "sheet music",
+        "keyboard",
+        "music stand",
+        "notation"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "24128fb73b1dae4f587dcc0a8a57f6cd"
+    },
+    "/images/practice-page.png": {
+      "path": "/images/practice-page.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#555859",
+        "#37393a",
+        "#a6a8a8",
+        "#5a5e61",
+        "#454545"
+      ],
+      "contentDescription": "An electronic piano on an X-frame stand with two pages of sheet music on its rack, in front of a gray sofa and framed wall art.",
+      "subjectTags": [
+        "piano",
+        "sheet music",
+        "keyboard",
+        "living room",
+        "sofa"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "bc3430fca919fc887247a94e4ad2c5e1"
+    },
+    "/images/source-review.png": {
+      "path": "/images/source-review.png",
+      "width": 1880,
+      "height": 1252,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e6e4e3",
+        "#dad7d6",
+        "#c9c6c5",
+        "#e3e1de",
+        "#e1dfdc"
+      ],
+      "contentDescription": "Close-up of black musical notation printed on white paper, with central notes in focus and surrounding staves blurred.",
+      "subjectTags": [
+        "sheet music",
+        "notation",
+        "paper",
+        "close-up"
+      ],
+      "composition": "texture",
+      "textDensity": "some",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "429e4fb2f6b1f85352b1f366983e7d95"
+    },
+    "/images/support-passage.png": {
+      "path": "/images/support-passage.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d6ccc6",
+        "#dbd2cc",
+        "#c7bcb4",
+        "#d4c7bd",
+        "#c8b6a4"
+      ],
+      "contentDescription": "A wooden pencil lies across overlapping manuscript sheets with handwritten chords on a white wooden surface. A guitar neck and part of an audio device frame the scene.",
+      "subjectTags": [
+        "pencil",
+        "sheet music",
+        "handwriting",
+        "guitar",
+        "wooden surface",
+        "chords"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:15:42.891Z",
+      "sourceEtag": "c2d13a37f28717726499b0845a7a9877"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T21:15:42.891Z"
+  }
+}

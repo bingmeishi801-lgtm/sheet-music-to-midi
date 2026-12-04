@@ -1,0 +1,4 @@
+/public/pdfjs/
+
+# PDF.js assets regenerated from the locked npm dependency before build.
+/public/pdfjs/

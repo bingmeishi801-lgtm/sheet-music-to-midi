@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   design system here (the :root values, the base styles, anything else).
+   The platform ships no values and no base styles. The block below only
+   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …) so the site's own markup has
+   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --spacing-related: var(--space-related);
+  --spacing-group: var(--space-group);
+  --spacing-section: var(--space-section);
+
+  --text-display: var(--type-display);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-lead: var(--type-lead);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* Score reading desk: paper work surfaces on a cool rehearsal-room ground. */
+:root{--score-ink:#142b28;--score-accent:#145b4a;--score-field:#deeee7;--score-line:#53766b;--score-paper:#fff;--score-radius:12px;--score-container:1200px}
+body{margin:0;color:var(--score-ink);font-family:system-ui,sans-serif;font-size:16px;line-height:1.55}
+.score-header,.score-footer{background:var(--score-paper)}
+.score-header>div,.score-footer>div,.score-home{max-width:var(--score-container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.score-header>div{min-height:64px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.score-header nav{display:flex;align-items:center;gap:20px}.score-header nav a[aria-current]{font-weight:700}.score-header a,.score-footer a{display:inline-flex;min-height:44px;align-items:center}.score-header>div>a:last-child{margin-inline-start:auto}.score-header img,.score-footer img{width:34px;height:34px;object-fit:contain}.score-header a:first-child,.score-footer a:first-child{gap:8px}.score-footer{background:var(--score-field);padding-block:32px}.score-footer>div{display:flex;flex-wrap:wrap;gap:24px 48px}.score-footer nav{display:grid;align-content:start}
+.score-skip{position:fixed;top:8px;left:8px;z-index:10;background:white;padding:10px;transform:translateY(-150%)}.score-skip:focus{transform:none}
+.score-home{padding-block:32px 56px}.score-home h1{font-size:clamp(35px,5vw,64px);line-height:1.04;letter-spacing:-.045em}.score-home h2{font-size:clamp(22px,3vw,32px);line-height:1.16}.score-home h1,.score-home h2,.score-home h3{text-wrap:balance}.score-home p{margin-block:8px 12px;text-wrap:pretty}.score-home>p,.score-home>section:not(.score-tool){max-width:72ch;margin-inline:auto}.score-home>section:not(.score-tool){padding-block:22px}.score-home details summary{cursor:pointer;min-height:32px}
+.score-tool{background:var(--score-field);border-radius:var(--score-radius);padding:clamp(12px,3vw,28px);display:grid;gap:14px;margin-block:20px 28px;scroll-margin-top:12px}.score-drop{border:2px dashed var(--score-line);border-radius:8px;background:var(--score-paper);padding:clamp(16px,4vw,36px);display:grid;justify-items:center;text-align:center;overflow-wrap:anywhere}.score-drop.is-dragging{background:#c7e9db;border-style:solid}.score-drop svg{margin-bottom:8px}.score-tool button,.score-tool select{border:1px solid var(--score-line);background:white;color:var(--score-ink);border-radius:7px;padding:8px 14px;min-height:44px;cursor:pointer;font:inherit}.score-drop button{min-width:min(100%,190px)}.score-tool button:hover,.score-tool select:hover{background:#d2e9de}.score-tool button:active{background:#aacdbd}.score-tool :focus-visible,.score-header :focus-visible{outline:3px solid #0c674f;outline-offset:3px}.score-tool .score-primary{background:var(--score-accent);color:white;font-weight:700}.score-tool .score-primary:hover{background:#104c3e}.score-tool .score-primary:active{background:#0a3e32}.score-tool .score-primary[aria-disabled=true],.score-tool :disabled{background:#c1dbcf;color:#28473d;cursor:not-allowed}
+.score-source,.score-result,.score-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.score-preview{position:relative;width:100px;flex:none}.score-preview img{display:block;width:100%;height:auto}.score-measure{position:absolute;background:#42aa7870;outline:2px solid #156144}.score-result{background:white;padding:14px;border-radius:8px}.score-progress progress{accent-color:var(--score-accent);max-width:100%}
+@media(max-width:700px){.score-home{padding-top:16px}.score-header>div{gap:8px 12px}.score-header nav{gap:10px}.score-header a{font-size:14px}.score-tool{margin-top:12px}.score-footer>div{gap:12px 24px}}
+.score-playback{flex-basis:100%;display:grid;gap:8px}.score-transport,.score-hands{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.score-tool button[aria-pressed=true]{background:#203658;color:white}.score-seek{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.score-seek input{flex:1 1 160px;accent-color:#245699;min-width:0}.score-seek output{font-variant-numeric:tabular-nums}
+
+.score-inner{max-width:var(--score-container,1200px);margin-inline:auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,32px)}
+.score-inner h1,.score-inner h2,.score-inner .lead{text-wrap:balance}
+.score-inner p,.score-inner li{text-wrap:pretty}
+.inner-heading{margin-block-end:32px}
+.inner-heading h1{margin:0;line-height:1.1;font-size:clamp(2rem,5vw,3.25rem)}
+.inner-heading .lead{max-width:72ch;margin:.75rem 0 0}
+.contact-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.contact-form{display:grid;gap:12px;padding:clamp(16px,4vw,32px);background:var(--score-field,#deeee7);border-radius:var(--score-radius,12px)}
+.contact-form label{display:block;font-weight:700}
+.contact-form input,.contact-form textarea{display:block;width:100%;margin-top:6px}
+.contact-form textarea{min-height:150px;resize:vertical}
+.contact-form button{justify-self:start}
+.contact-form p{margin:0}
+.contact-form p:empty{display:none}
+.contact-error{color:#852a26}
+.contact-notes{display:grid;gap:24px}
+.contact-notes h2,.contact-notes p{margin:0}
+.contact-notes h2+p{margin-top:8px}
+.contact-notes a{display:inline-flex;align-items:center;min-height:24px}
+@media(max-width:700px){.contact-workspace{grid-template-columns:minmax(0,1fr)}}
+
+.billing-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:16px}.billing-choice p{margin:0}.billing-choice button[aria-pressed="true"]{background:#193d36;color:#fff}.plan-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.plan-tile{background:#e2efe8;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;padding:24px}.plan-tile h3,.plan-tile p{margin:0 0 12px}.plan-tile .score-button,.plan-tile .plan-availability{margin-top:auto}.plan-price strong{font-size:clamp(1.65rem,3vw,2.5rem);font-variant-numeric:tabular-nums}.pricing-page main section{scroll-margin-top:24px}.inner-table{max-width:100%;overflow:auto}.inner-table table{width:100%;border-collapse:collapse;background:#fff}.inner-table th,.inner-table td{text-align:left;padding:12px;border-bottom:1px solid #b9c8bf}.inner-table thead{background:#e2efe8}
+.about-page .inner-heading,.terms-page .inner-heading{max-width:72ch;margin-inline:auto}.about-page section,.terms-page article{max-width:72ch;margin-inline:auto}.about-page section:first-of-type{max-width:none;background:#e2efe8;border-radius:12px;padding:clamp(20px,4vw,40px)}.about-page section:first-of-type p,.about-page section:first-of-type li{max-width:72ch}.privacy-register{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.privacy-register section{background:#e2efe8;padding:clamp(16px,3vw,28px);border-radius:12px}.privacy-register h2{margin-top:0}.privacy-register section:first-child{grid-column:1/-1}.privacy-register p{max-width:72ch}.terms-page nav{background:#e2efe8;padding:20px 24px;border-radius:12px}.terms-page nav a{display:inline-flex;align-items:center;min-height:24px}.terms-page section:target,.privacy-register section:target{scroll-margin-top:24px}.score-inner section+section{margin-top:32px}.privacy-register section+section{margin-top:0}
+@media(max-width:700px){.plan-shelf,.privacy-register{grid-template-columns:minmax(0,1fr)}.plan-tile{padding:20px}.inner-table th,.inner-table td{padding:8px}}
+
+/* The tool stage and guide share the same page edge, with measured reading text. */
+.score-stage h1{font-weight:700;text-wrap:balance}
+.score-lead{max-width:72ch;text-wrap:balance}
+.score-guide>section,.score-guide>div,.terms-folio p{max-width:72ch;margin-inline:auto}
+.score-guide li+li{margin-top:.55em}
+.pricing-table-scroll{min-width:0;max-width:100%;overflow-x:auto}
+@media(max-width:420px){.pricing-table-scroll table{min-width:0;width:100%;table-layout:fixed}.pricing-table-scroll th,.pricing-table-scroll td{padding-inline:6px;overflow-wrap:anywhere}.pricing-table-scroll th:first-child{width:44%}}
+
+/* The approved score comp uses blue for file and conversion actions. */
+.score-stage{--score-accent:#245699;--score-field:#eaf1fa;--score-line:#5c7292}
+.score-tool .score-choose{min-width:min(100%,160px);background:var(--score-accent);border-color:var(--score-accent);color:#fff}
+.score-tool .score-choose:hover,.score-primary:hover{background:#1b467f}
+.score-tool .score-choose:active,.score-primary:active{background:#133360}
+.score-primary[aria-disabled=true]{background:#cfdef1;color:#263e60}
+.score-drop.is-dragging{background:#dce9fa;border-color:var(--score-accent)}
+/* The approved comp puts the score on a light work surface inside a blue stage. */
+.score-stage{background:#203658;color:#fff;padding:36px 0 48px}
+.score-stage .score-wrap,.score-guide.score-wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.score-stage h1{font-size:clamp(2.25rem,5vw,4.5rem);line-height:1.04;margin:0}
+.score-stage .score-lead{color:#fff;margin:12px 0 24px}
+.score-stage .score-tool{background:#f5f7fa;color:#1a2640;border:1px solid #576a85;border-radius:12px;padding:clamp(12px,2.5vw,24px);min-width:0}
+.score-stage .score-drop{background:#fff;border:2px dashed #576a85;border-radius:8px;padding:clamp(16px,3vw,24px);display:grid;justify-items:center;text-align:center;gap:8px;align-content:center}
+.score-stage .score-drop.is-dragging{background:#dce9fa;border-color:var(--score-accent)}
+.score-stage .score-drop.has-file .score-choose:not(:hover):not(:active){background:#fff;color:#245699}
+.score-stage .score-primary:not([aria-disabled=true]){background:var(--score-accent);color:#fff}
+.score-stage .score-primary:not([aria-disabled=true]):hover{background:#1b467f}
+.score-stage .score-primary:not([aria-disabled=true]):active{background:#133360}
+.score-guide{padding-block:clamp(28px,5vw,64px)}
+@media(max-width:700px){.score-stage{padding:20px 0 32px}.score-stage .score-lead{margin:8px 0 16px}}
+
+/* After a file is picked, use the distance saved on the upload row for score review. */
+.score-stage .score-drop h2{font-size:1.25rem;line-height:1.25;margin:0}
+.score-stage .score-drop svg{margin:0}
+.score-stage .score-drop p{font-size:.875rem;margin:0}
+.score-stage .score-drop.has-file{grid-template-columns:minmax(0,1fr) auto;justify-items:start;text-align:left;align-items:center;gap:12px;padding:10px 14px}
+.score-stage .score-drop.has-file .score-choose{min-width:0;justify-self:end}
+.score-stage .score-result{display:grid;gap:10px}
+.score-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.score-result-heading p,.score-result-heading h3,.score-stage .score-result>p{margin:0}
+.score-result-heading p{font-size:.875rem;color:#425773}
+.score-stage .score-result>p:empty{margin:0}
+@media(max-width:700px){.score-stage .score-drop{padding:12px;gap:6px}.score-stage .score-drop svg{width:24px;height:24px}}
+
+.billing-choice fieldset>label{display:inline-flex;align-items:center;gap:8px;min-height:44px;vertical-align:middle;margin-inline-end:16px}.billing-choice input[type="radio"]{width:18px;height:18px;margin:0;accent-color:var(--score-accent)}.billing-choice input[type="radio"]:focus-visible{outline:2px solid var(--score-accent);outline-offset:3px}.about-page p+h3{margin-block-start:24px}
+.score-review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.score-crop{margin:0;min-width:0;padding:8px 12px;background:#eef3fa;border-radius:6px}
+.score-crop canvas{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;background:#fff}
+.score-crop figcaption,.score-crop p,.score-review-note{margin:4px 0;font-size:.875rem;color:#425773}
+@media(max-width:650px){.score-review-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:650px){
+  .score-transport>*{flex:0 0 auto}
+  .score-transport>.score-hands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 0 100%;order:1}
+  .score-tool .score-hands button{padding-inline:4px;white-space:normal;font-size:.875rem;min-height:44px}
+}
+
+.score-result-hint{margin:0;font-size:.875rem}
+@media(max-width:700px){.score-header>div{flex-wrap:nowrap;justify-content:space-between}.score-header .score-brand{max-width:62%;line-height:1.15}.score-header .score-brand img{flex:none}.score-header nav{flex:none}}

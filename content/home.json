@@ -1,0 +1,235 @@
+{
+  "title": "Sheet Music to MIDI: Free Piano Score Converter",
+  "description": "Sheet Music to MIDI is designed for free conversion of one printed piano page, with separate playback for each hand. Conversion is not available yet.",
+  "h1": "Sheet Music to MIDI",
+  "heroText": "Sheet Music to MIDI is for turning a printed piano page into an editable MIDI file without typing the notes by hand. The free option covers one page per conversion and needs no account. The converter isn’t available yet.",
+  "ctas": [
+    {
+      "label": "Choose a score page",
+      "href": "/#choose-your-page",
+      "primary": true
+    },
+    {
+      "label": "See how review works",
+      "href": "/#input-and-review",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "choose-your-page",
+      "title": "Choose the right page",
+      "body": "Start with printed piano music on two staves. Use a JPG or PNG score photo, or choose a page from a PDF. The input limit is 15 MB per file.",
+      "steps": [
+        {
+          "title": "Frame the whole score",
+          "body": "If you’re taking a picture, lay the music flat and take it from directly above. Leave room at both edges: a cut-off clef on the left or a missing note at the end of a line can change how a passage is read."
+        },
+        {
+          "title": "Find the music, not the cover",
+          "body": "With a scanned PDF, the page number in the file may not match the number printed on the music. A cover and a title page can put the first page of the piece three pages in. Confirm the page by its opening bars."
+        },
+        {
+          "title": "Check what the preview shows",
+          "body": "Make sure both staves are visible down to the last line of music. If the image is sideways, correct its orientation first. Where a folded corner hides a line, a new picture is more useful than trying the same image again."
+        },
+        {
+          "title": "Keep the original PDF",
+          "body": "If you have a PDF exported from a notation program, use it instead of photographing a printout. With a scan, zoom in before choosing a page: a tiny rest or dot may disappear even when the page looks legible at full size."
+        },
+        {
+          "title": "Choose a page you can check",
+          "body": "If you’re preparing a new piece and have a choice of pages, start with the one containing the passage you want to practice. Note the printed measure number or a landmark such as a double bar so you can find that passage again in your music program."
+        }
+      ]
+    },
+    {
+      "id": "input-and-review",
+      "title": "Check each hand",
+      "body": "Optical music recognition reads the notation in the image as notes and timing. The measure-aligned review lets you compare the result with the same bar on the page during playback.",
+      "steps": [
+        {
+          "title": "Start with rhythm",
+          "body": "Pick a bar you can count confidently. If the score has a rest on beat two, listen for a gap at that point. If a note carries through the beat instead, check where it begins and ends rather than judging it by pitch alone."
+        },
+        {
+          "title": "Listen to one hand at a time",
+          "body": "Try the left hand on its own where the melody sits above a repeating bass figure. A melody note that turns up in isolation there is easier to spot than when both hands are sounding. Then listen to the right hand to see whether the corresponding note is missing."
+        },
+        {
+          "title": "Read the accidentals in context",
+          "body": "When a note sounds wrong, check the key signature and any sharp, flat, or natural earlier in the same bar. For example, a natural before the first F in a bar can affect a later F in that octave even when the second note has no sign beside it."
+        },
+        {
+          "title": "Check a chord’s bottom note",
+          "body": "Find a chord whose lowest note sits below the staff. Count the short lines under the staff before you judge the sound. If that note is missing, the upper notes can still make the chord sound familiar."
+        },
+        {
+          "title": "Distinguish ties from slurs",
+          "body": "Two notes of the same pitch joined by a tie should sound as one held note, even across a bar line. A slur over different pitches marks a phrase, so those notes still have separate starts. Listen for an extra attack wherever the score has a tie."
+        },
+        {
+          "title": "Count through a meter change",
+          "body": "If a passage switches from four quarter-note beats to three, count through the change. The next downbeat should arrive after the third beat of the shorter bar. If everything lines up before that point but shifts afterward, check the meter at the change first."
+        }
+      ]
+    },
+    {
+      "id": "export-and-import",
+      "title": "Open the MIDI elsewhere",
+      "body": "The download keeps the two hands on separate tracks. [The MIDI Association’s file specification overview](https://midi.org/standard-midi-files) explains how the standard carries timed events, tracks, tempo, and time signatures between programs.",
+      "steps": [
+        {
+          "title": "Import into a music project",
+          "body": "For DAW import, open a blank project in your digital audio workstation and import the download as MIDI rather than as an audio clip. If the tracks appear but you hear nothing, assign them to a piano or another software instrument in that program."
+        },
+        {
+          "title": "Line up the first full bar",
+          "body": "Before adding the piece to an existing project, check for a pickup, a few notes that lead into the first full bar. If you line up the first note instead of the first strong beat, the rest of the phrase can land between the beats in your project."
+        },
+        {
+          "title": "Fix a note in the piano roll",
+          "body": "Find the bar you checked against the paper score. In the piano roll, the vertical position of a note sets how high or low it sounds; moving it sideways changes when it starts. Shorten or lengthen the note if only its duration was read incorrectly."
+        },
+        {
+          "title": "Save the version you’ll practice with",
+          "body": "Keep the original download and save your edits separately in the music program. That gives you something to compare against if an edit changes the way a phrase fits together. To move the corrected part to another program, use that editor’s MIDI export if it has one."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where recognition can miss",
+      "body": "Clear print helps, but a readable page can still produce a wrong result. Pay particular attention to notation where what you play is less obvious than the position of a note on the staff.",
+      "items": [
+        {
+          "title": "Repeats and endings",
+          "body": "At a repeat sign, listen for where the music goes next. First and second endings can look adjacent on the page even though they belong to different passes through the phrase."
+        },
+        {
+          "title": "Two voices on one staff",
+          "body": "A held note with shorter notes moving around it can be hard to read. Check whether the held note sustains while the other notes sound, rather than ending simply because the next note starts."
+        },
+        {
+          "title": "Ornaments",
+          "body": "A turn or a grace note takes up little space on the page. Treat its timing as something to check by ear, especially if it makes the main beat sound early or late."
+        },
+        {
+          "title": "Other kinds of music input",
+          "body": "Handwriting, tablature, and recordings are outside the converter’s scope. If you already have a notation project with editable notes, try exporting from the program that opened it instead of making an image to read back in."
+        }
+      ]
+    },
+    {
+      "id": "reading-problems",
+      "title": "When a page won’t read",
+      "body": "Use the failure you see to decide what to change. A warning on a readable page can still leave you with a result to inspect; an empty result calls for a different input.",
+      "items": [
+        {
+          "title": "The lines fade away",
+          "body": "Retake the picture in even light if glare wipes out thin staff lines. A bright spot across a measure can hide small marks while leaving the larger noteheads looking perfectly clear."
+        },
+        {
+          "title": "A margin crowds the music",
+          "body": "If the shot includes part of a facing page or handwritten annotations in the margin, try framing only the intended score. Keep the clefs and the bar lines inside the frame."
+        },
+        {
+          "title": "A cleaner copy still fails",
+          "body": "Use the [contact form](/contact/) with the file type, which page you chose, and where the process stopped. A short description of the passage is enough to start; don’t send the score itself."
+        }
+      ]
+    },
+    {
+      "id": "more-than-one-page",
+      "title": "Prepare a longer piece",
+      "body": "Practice is for a piece that continues onto another page. It’s designed to combine the selected pages of one PDF in order, with measure-by-measure review before download.",
+      "items": [
+        {
+          "title": "Several scores in one session",
+          "body": "Repertoire is designed to put one file per score into a ZIP, without joining unrelated pieces. See the [plan comparison](/pricing/) if you regularly prepare several pieces at once."
+        },
+        {
+          "title": "Which files stay local",
+          "body": "Downloads are free during launch and run on this device. See [how files are handled](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "back-to-converter",
+      "title": "Return to the overview",
+      "body": "Go back to the top for the converter’s availability."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the download contain a piano recording?",
+      "answer": "No. The download stores instructions for playing the notes, not a recorded piano sound. That’s why the same performance can sound different through two instruments or players. The [Library of Congress format description](https://www.loc.gov/preservation/digital/formats/fdd/fdd000119.shtml) identifies the format as structured, symbolic sound data."
+    },
+    {
+      "question": "Can I practice my right hand against the left-hand part?",
+      "answer": "Yes. In your music program, mute the right-hand track and play that part yourself against the left-hand track. Start just before the phrase you’re learning so you can hear how the accompaniment leads into your entrance."
+    },
+    {
+      "question": "Can I make a slower practice copy?",
+      "answer": "Yes, in a music program that lets you change the project tempo. Change the tempo instead of stretching each note by hand: the notes keep their relative lengths, so an eighth note still lasts half as long as a quarter note."
+    },
+    {
+      "question": "Can I use the file to learn which fingers to play with?",
+      "answer": "Use the printed score or your own fingering notes for that. A note’s position and timing tell you which key sounds and when; they don’t tell you which finger to use for a comfortable move into the next chord."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#converter",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the download contain a piano recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download stores instructions for playing the notes, not a recorded piano sound. That’s why the same performance can sound different through two instruments or players. The <a href=\"https://www.loc.gov/preservation/digital/formats/fdd/fdd000119.shtml\">Library of Congress format description</a> identifies the format as structured, symbolic sound data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I practice my right hand against the left-hand part?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. In your music program, mute the right-hand track and play that part yourself against the left-hand track. Start just before the phrase you’re learning so you can hear how the accompaniment leads into your entrance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a slower practice copy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in a music program that lets you change the project tempo. Change the tempo instead of stretching each note by hand: the notes keep their relative lengths, so an eighth note still lasts half as long as a quarter note."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the file to learn which fingers to play with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the printed score or your own fingering notes for that. A note’s position and timing tell you which key sounds and when; they don’t tell you which finger to use for a comfortable move into the next chord."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
