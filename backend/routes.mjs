@@ -1,4 +1,5 @@
 import { contact } from './contact.mjs';
+import { acceptEvent } from './events.mjs';
 
 const json = (value, status = 200, extra = {}) => Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...extra } });
 const error = (code, status, headers) => json({ error: code }, status, headers);
@@ -16,10 +17,11 @@ const pausedPayments = new Map([
 
 // This release intentionally does not transact or issue sessions. These routes
 // must fail closed until the respective provider flows and entitlements are ready.
-export async function apiRoute(request, env, url) {
+export async function apiRoute(request, env, url, ctx) {
   const { pathname } = url;
   const { method } = request;
   const allow = (...verbs) => verbs.includes(method) ? null : error('method_not_allowed', 405, { Allow: verbs.join(', ') });
+  if (pathname === '/api/_site/events') return allow('POST') ?? acceptEvent(request, env, url, ctx);
   if (pathname === '/api/_site/contact') return contact(request, env, url);
   if (pathname === '/api/auth/config') return allow('GET') ?? json({ sign_in_ready: false });
   if (pathname === '/api/auth/google/start') return allow('GET') ?? (isNavigation(request) ? redirect('/') : error('google_auth_not_configured', 409));

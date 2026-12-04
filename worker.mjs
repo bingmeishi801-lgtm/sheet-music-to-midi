@@ -1,4 +1,14 @@
 import { apiRoute } from './backend/routes.mjs';
+import siteConfig from './lib/site-config.json';
+
+function analyticsScriptHosts() {
+  const hosts = ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.clarity.ms', 'https://static.cloudflareinsights.com', 'https://cloudflareinsights.com'];
+  try {
+    const src = new URL(siteConfig.analyticsTags?.plausible?.src);
+    if (src.protocol === 'https:') hosts.push(src.origin);
+  } catch { /* Plausible is not configured. */ }
+  return hosts;
+}
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -113,7 +123,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const preview = env.SHIPSITE_ENVIRONMENT !== "production";
     const secureUrl = httpsRedirectFor(request.url);
@@ -123,7 +133,7 @@ export default {
       return new Response(null, { status: httpsRedirectStatus(request.method), headers });
     }
     const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
-    const response = isApi ? await apiRoute(request, env, url) : await env.ASSETS.fetch(request);
+    const response = isApi ? await apiRoute(request, env, url, ctx) : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     const cacheControl = cacheControlFor(url.pathname, response.status);
@@ -152,7 +162,7 @@ export default {
       const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
-        const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
+        const hosts = [...new Set([...(Array.isArray(manifest.hosts) ? manifest.hosts : []), ...(!preview ? analyticsScriptHosts() : [])])];
         const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {

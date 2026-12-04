@@ -5,6 +5,7 @@ import { encodeMidi } from '../../lib/score/midi.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { openScore, runReading, type Reading, type ScoreNote, type ScoreSource } from '../../lib/score/browser';
 import { scoreStrings } from '../../lib/ui-strings';
+import { finishJob, inputFormat, reportEvent, settleJob, startJob } from '../../lib/site-events';
 import { ScorePlayback } from './ScorePlayback';
 
 type Mode = 'ordered-pages' | 'score-batch';
@@ -25,7 +26,7 @@ function encodeScore(score: Score) {
   return encodeMidi(notes, duration);
 }
 
-function PageReview({ page }: { page: Page }) {
+function PageReview({ page, mode }: { page: Page; mode: Mode }) {
   const [measure, setMeasure] = useState(1);
   const crop = useRef<HTMLCanvasElement>(null);
   const bar = page.reading.measures.find(item => item.number === measure);
@@ -42,7 +43,7 @@ function PageReview({ page }: { page: Page }) {
       {doubtful > 0 && <p>{doubtful} uncertain {doubtful === 1 ? 'note' : 'notes'} in this measure.</p>}
       {bar.count === 0 && <p>{scoreStrings.noMeasureNotes}</p>}
     </figure>}
-    <div><p>{scoreStrings.uncertain}</p><ScorePlayback reading={page.reading} measure={measure} onMeasure={setMeasure} strings={scoreStrings}/></div>
+    <div><p>{scoreStrings.uncertain}</p><ScorePlayback tool={mode} reading={page.reading} measure={measure} onMeasure={setMeasure} strings={scoreStrings}/></div>
   </div>;
 }
 
@@ -78,6 +79,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
   async function add(files: File[]) {
     if (busy || !files.length) return;
     if (batch && scores.length + files.length > 5) { setError('Choose up to five scores.'); return; }
+    finishJob(mode, 'another');
     setBusy(true); setStatus('Opening score files…'); setError('');
     const added: Score[] = [];
     let failed = false;
@@ -93,13 +95,17 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     if (!alive.current) return;
     if (added.length) {
       if (!batch) scores.forEach(discard);
-      setScores(batch ? [...scores, ...added] : added);
+      const next = batch ? [...scores, ...added] : added;
+      setScores(next);
+      if (next.every(score => score.picks.length)) reportEvent('input_ready', { tool: mode });
     }
     setBusy(false); setStatus('');
     if (failed) setError(batch ? 'One or more scores could not be opened. Choose readable JPG, PNG or PDF files up to 15 MB.' : 'Choose an unlocked PDF up to 15 MB.');
   }
 
   function pick(id: number, page: number, checked: boolean) {
+    if (scores.some(score => score.id === id && checked !== score.picks.includes(page) && (!checked || score.picks.length < pageLimit))) finishJob(mode, 'adjust');
+    if (checked && !ready && scores.every(score => score.id === id || score.picks.length)) reportEvent('input_ready', { tool: mode });
     setStatus(''); setError('');
     setScores(current => current.map(score => {
       if (score.id !== id) return score;
@@ -114,6 +120,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     const controller = new AbortController(); abort.current = controller;
     let done = scores.reduce((sum, score) => sum + score.pages.length, 0);
     setBusy(true); setProgress(done); setError('');
+    startJob(mode, scores.map(score => inputFormat(score.source.name)).filter(Boolean).join('+'));
     try {
       for (const score of scores) for (const number of score.picks) {
         controller.signal.throwIfAborted();
@@ -127,10 +134,15 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
         setProgress(++done);
       }
       setStatus('Review ready.');
+      settleJob(mode, 'ok');
     } catch {
+      if (controller.signal.aborted) settleJob(mode, 'stopped');
       if (alive.current) {
         setStatus(controller.signal.aborted ? 'Review canceled.' : '');
-        if (!controller.signal.aborted) setError('A selected page could not be read. Completed pages are still available. Deselect the unreadable page or try a clearer scan.');
+        if (!controller.signal.aborted) {
+          setError('A selected page could not be read. Completed pages are still available. Deselect the unreadable page or try a clearer scan.');
+          settleJob(mode, 'error');
+        }
       }
     } finally {
       abort.current = null;
@@ -162,6 +174,8 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
       link.href = url;
       link.download = name;
       link.click();
+      finishJob(mode, 'download');
+      reportEvent('export', { tool: mode, format: batch ? 'zip' : 'midi' });
       window.setTimeout(() => URL.revokeObjectURL(url), 15_000);
       setError('');
     } catch {
@@ -189,10 +203,10 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
       {progress !== undefined && <div><progress aria-label="Selected pages reviewed" value={progress} max={total}/><button type="button" onClick={() => abort.current?.abort()}>Cancel review</button></div>}
       {error && <p role="alert" data-tool-error>{error}</p>}
       {shown && review && <div className="score-result" data-tool-output data-tool-result data-state={complete ? 'success' : 'partial'}>
-        {batch && <div className="score-review-actions">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => setActive({ id: score.id, page: 0 })}>{score.source.name}</button>)}</div>}
-        <div className="score-review-actions">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => setActive({ id: review.id, page: page.number })}>Page {page.number}</button>)}</div>
+        {batch && <div className="score-review-actions">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => { setActive({ id: score.id, page: 0 }); reportEvent('result_check', { tool: mode, method: 'review' }); }}>{score.source.name}</button>)}</div>}
+        <div className="score-review-actions">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => { setActive({ id: review.id, page: page.number }); reportEvent('result_check', { tool: mode, method: 'review' }); }}>Page {page.number}</button>)}</div>
         {complete && !busy && <button type="button" data-tool-download onClick={download}>{batch ? 'Download ZIP' : 'Download MIDI'}</button>}
-        {open && <PageReview key={`${review.id}:${shown.number}`} page={shown}/>}
+        {open && <PageReview key={`${review.id}:${shown.number}`} page={shown} mode={mode}/>}
       </div>}
     </section>
   </details>;
