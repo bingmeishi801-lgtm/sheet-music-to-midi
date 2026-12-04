@@ -12,6 +12,8 @@ export function PlanCards({ items, yearlyNote, free, t }: { items: Item[]; yearl
   const tiers = new Map<string, Item[]>();
   for (const item of items) tiers.set(item.title, [...(tiers.get(item.title) ?? []), item]);
 
+  const upcomingPlans = [...tiers].filter(([, variants]) => variants.length > 1).map(([title]) => title);
+
   return <>
     <div className="billing-choice">
       <fieldset><legend>{t.billingPeriod}</legend>
@@ -20,6 +22,7 @@ export function PlanCards({ items, yearlyNote, free, t }: { items: Item[]; yearl
       </fieldset>
       {yearly && <p>{yearlyNote}</p>}
     </div>
+    {upcomingPlans.length > 0 && <p className="plan-availability">{upcomingPlans.join(' and ')}: {t.billingNotAvailable}</p>}
     <div className="plan-shelf">
       {Array.from(tiers, ([title, variants]) => {
         const item = variants[yearly && variants.length > 1 ? 1 : 0];
@@ -29,7 +32,6 @@ export function PlanCards({ items, yearlyNote, free, t }: { items: Item[]; yearl
           <h3>{title}</h3>
           {display ? <><p className="plan-benefit"><CopyText text={display[3]}/></p><p className="plan-price"><strong>{annual?.[1] ?? display[1]}</strong>{annual ? <> yearly <small>({display[1]} a month equivalent)</small></> : display[2] && <> {display[2].trim()}</>}</p></> : <p><CopyText text={item.body}/></p>}
           {variants.length === 1 && free && <a className="score-button" href={free.href}>{free.label}</a>}
-          {variants.length > 1 && <p className="plan-availability">{t.billingNotAvailable}</p>}
         </article>;
       })}
     </div>
