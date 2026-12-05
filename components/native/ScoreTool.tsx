@@ -163,9 +163,9 @@ export function ScoreTool({ strings: t, modeSwitch }: { strings: typeof scoreStr
       <div><p className="score-review-note">{t.uncertain}</p><ScorePlayback reading={result} measure={measure} onMeasure={setMeasure} strings={t}/></div>
     </div><p role="status">{message}</p></div>}
     <div>
-      <button type="button" data-shipsite-example aria-controls="score-file" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
+      <button type="button" data-shipsite-example aria-controls="score-file" aria-describedby="single-page-example-credit" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
       {exampleError && <p role="alert" data-tool-error>{exampleError}</p>}
-      <p className="score-result-hint" data-shipsite-example-credit>Christian Petzold: Minuet in G major (BWV Anh 114). <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
+      <p id="single-page-example-credit" className="score-result-hint" data-shipsite-example-credit="single-page">Christian Petzold: Minuet in G major (BWV Anh 114). <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
     </div>
   </section>;
 }
