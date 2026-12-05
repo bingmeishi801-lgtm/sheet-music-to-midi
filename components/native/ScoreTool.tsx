@@ -162,7 +162,7 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
       <div><p className="score-review-note">{t.uncertain}</p><ScorePlayback reading={result} measure={measure} onMeasure={setMeasure} strings={t}/></div>
     </div><p role="status">{message}</p></div>}
     <div>
-      <button className="score-choose" type="button" data-shipsite-example aria-controls="score-file" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
+      <button type="button" data-shipsite-example aria-controls="score-file" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
       {exampleError && <p role="alert" data-tool-error>{exampleError}</p>}
       <p className="score-result-hint">Minuet in G major (BWV Anh. 114), Christian Petzold. <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
     </div>
