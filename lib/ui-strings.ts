@@ -78,3 +78,15 @@ export const scoreStrings = {
   play: 'Play', pause: 'Pause', hands: 'Hands', both: 'Both hands', left: 'Left hand', right: 'Right hand', speed: 'Speed', position: 'Position (beats)', audioError: 'Playback could not start. Try Play again.',
   resultHint: 'Review and download your MIDI here after conversion.', questions: 'Common questions', title: 'Choose your page', drop: 'Drop a piano score here', formats: 'JPG, PNG or PDF', choose: 'Choose file', changeFile: 'Change file', wait: 'Add a score to convert' , run: 'Convert this page', loading: 'Loading selected page', reading: 'Reading piano notation', complete: 'Recognition complete', cancel: 'Cancel', page: 'Page', rotate: 'Rotate page', options: 'Page options', preview: 'Selected score page', invalid: 'Could not read this page as a printed piano score. Try a clear JPG, PNG or PDF with both staves in view.', review: 'Review the recognized measures', uncertain: 'Check pitches and timing against the source. Accidentals, rests and repeats may be missing.', measure: 'Measure', download: 'Download MIDI', saved: 'MIDI download started.', downloadError: 'Could not prepare the MIDI. Try downloading again.',
 };
+// Homepage guide below the converter.
+export const guideStrings = {
+  kicker: 'How it works',
+  title: 'From the page on your stand to a MIDI file',
+  steps: (n: number) => `${n} ${n === 1 ? 'step' : 'steps'}`,
+  points: (n: number) => `${n} ${n === 1 ? 'point' : 'points'}`,
+  watchFor: 'Watch for',
+  ifYouSee: 'If you see',
+  whatToChange: 'What to change',
+  specimen: 'The same two bars on the page and as MIDI notes, lined up by bar number.',
+  specimenLabel: 'Example: bars 24 and 25 of a piano score above the same bars as MIDI notes, one track per hand. Bar 24 has a rest, a natural sign, a chord with a low ledger-line note and a tie into bar 25, which changes to three beats.',
+};

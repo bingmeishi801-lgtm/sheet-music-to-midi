@@ -10,7 +10,7 @@ const operation = 'recognize-piano-page' as const;
 import { encodeMidi } from '../../lib/score/midi.mjs';
 
 type Stage = 'empty' | 'loading' | 'ready' | 'reading' | 'complete' | 'error';
-export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
+export function ScoreTool({ strings: t, modeSwitch }: { strings: typeof scoreStrings; modeSwitch?: React.ReactNode }) {
   const [stage, setStage] = useState<Stage>('empty');
   const [source, setSource] = useState<ScoreSource>();
   const [pdfName, setPdfName] = useState<string>();
@@ -138,6 +138,7 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
   }, [selected]);
   return <section id="choose-your-page" className="score-tool" aria-label={t.title} data-tool="single-page" data-capability="single-page" data-operation={operation} data-state={stage}>
     
+    {modeSwitch}
     <div className={`score-drop${source ? ' has-file' : ''}${drag ? ' is-dragging' : ''}`} onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); void load(e.dataTransfer.files[0]); }}>
       {!source && <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 20v6h22v-6M16 22V5m-6 6 6-6 6 6"/></svg>}
       <h2>{source?.name ?? pdfName ?? t.drop}</h2>
@@ -164,7 +165,7 @@ export function ScoreTool({ strings: t }: { strings: typeof scoreStrings }) {
     <div>
       <button type="button" data-shipsite-example aria-controls="score-file" disabled={busy} onClick={() => void loadExample()}>Try an example score</button>
       {exampleError && <p role="alert" data-tool-error>{exampleError}</p>}
-      <p className="score-result-hint">Minuet in G major (BWV Anh. 114), Christian Petzold. <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
+      <p className="score-result-hint" data-shipsite-example-credit>Minuet in G major (BWV Anh. 114), Christian Petzold. <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75">Mutopia Project engraving</a>, public domain (first page).</p>
     </div>
   </section>;
 }

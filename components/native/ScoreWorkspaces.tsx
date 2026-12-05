@@ -8,6 +8,15 @@ import { scoreStrings } from '../../lib/ui-strings';
 import { ScorePlayback } from './ScorePlayback';
 
 type Mode = 'ordered-pages' | 'score-batch';
+const examplesByMode = {
+  'score-batch': [
+    { file: 'minuet-in-g.pdf', title: 'Minuet in G major (BWV Anh. 114)', composer: 'Christian Petzold', id: 75 },
+    { file: 'minuet-in-b-flat.pdf', title: 'Minuet in B-flat major (BWV Anh. 118)', composer: 'Anonymous', id: 1014 },
+  ],
+  'ordered-pages': [
+    { file: 'first-arabesque.pdf', title: 'First Arabesque', composer: 'Claude Debussy', id: 1777 },
+  ],
+};
 type Page = { number: number; reading: Reading; canvas: HTMLCanvasElement };
 type Score = { id: number; source: ScoreSource; picks: number[]; pages: Page[] };
 
@@ -46,7 +55,7 @@ function PageReview({ page }: { page: Page }) {
   </div>;
 }
 
-export function ScoreWorkspace({ mode }: { mode: Mode }) {
+export function ScoreWorkspace({ mode, modeSwitch }: { mode: Mode; modeSwitch?: React.ReactNode }) {
   const batch = mode === 'score-batch';
   const pageLimit = batch ? 20 : 10;
   const title = batch ? 'Score batch' : 'Ordered pages';
@@ -77,9 +86,11 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
   const shown = review?.pages.find(page => page.number === active.page) ?? review?.pages[0];
 
   function discard(score: Score) { score.source.close(); sources.current.delete(score.source); }
-  async function add(files: File[]) {
-    if (busy || !files.length) return;
-    if (batch && scores.length + files.length > 5) { setError('Choose up to five scores.'); return; }
+  async function add(selection: File[] | 'example') {
+    const example = selection === 'example';
+    const count = example ? examplesByMode[mode].length : selection.length;
+    if (busy || !count) return;
+    if (batch && scores.length + count > 5) { setError('Choose up to five scores.'); return; }
     if (!batch) {
       // Reveal the real workspace immediately, including progress or an error.
       // Do not reopen on completion: the visitor may collapse it while it loads.
@@ -87,7 +98,20 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
       setOpen(true);
       setOpening(true);
     }
-    setBusy(true); setStatus('Opening score files…'); setError('');
+    setBusy(true); setStatus(example ? 'Loading example scores…' : 'Opening score files…'); setError('');
+    let files: File[];
+    try {
+      files = example ? await Promise.all(examplesByMode[mode].map(async ({ file }) => {
+        const response = await fetch(`/examples/${file}`);
+        if (!response.ok) throw new Error();
+        return new File([await response.blob()], file, { type: 'application/pdf' });
+      })) : selection;
+    } catch {
+      if (alive.current) { setOpening(false); setBusy(false); setStatus(''); setError('The example could not be loaded. Please try again or choose your own file.'); }
+      return;
+    }
+    if (!alive.current) return;
+    if (example) setStatus('Opening score files…');
     const added: Score[] = [];
     let failed = false;
     for (const file of batch ? files : files.slice(0, 1)) {
@@ -178,14 +202,19 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     }
   }
 
-  return <details ref={disclosure} className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>{title}</summary>
-    <section className="score-tool" aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
+  const workspace = <section className="score-tool" aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
       <p>{batch ? 'Choose up to five scores per batch and up to 20 pages per score.' : 'Choose up to 10 pages from one PDF. Ordered export follows the source page order.'}</p>
+      {modeSwitch}
       <div className="score-drop" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void add(Array.from(event.dataTransfer.files)); }}>
         <input hidden type="file" multiple={batch} accept={batch ? '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png' : '.pdf,application/pdf'} data-tool-input="source" aria-label={batch ? 'Add scores' : 'Choose PDF'} ref={input} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }}/>
         <button type="button" disabled={busy} onClick={() => input.current?.click()}>{batch ? 'Add scores' : scores.length ? 'Change PDF' : 'Choose PDF'}</button>
       </div>
+      <button type="button" data-shipsite-example disabled={busy} onClick={() => void add('example')}>
+        {batch ? 'Try two example scores' : 'Try an example PDF'}
+      </button>
+      <ul className="score-credit" data-shipsite-example-credit>
+        {examplesByMode[mode].map(({ id, title, composer }) => <li key={id}>{title} · {composer} · <a href={`https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${id}`}>Mutopia engraving and edition</a> · Public domain</li>)}
+      </ul>
       {(batch || (open && !opening)) && scores.map(score => <fieldset className="score-page-picks" key={score.id} data-input-score disabled={busy}>
         <legend>{score.source.name}</legend>
         {batch && <button type="button" onClick={() => { discard(score); setScores(current => current.filter(item => item.id !== score.id)); setStatus(''); setError(''); }}>Remove score</button>}
@@ -201,9 +230,13 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
         {batch && <div className="score-review-actions">{scores.filter(score => score.pages.length).map(score => <button type="button" aria-pressed={review.id === score.id} data-review-score={score.id} key={score.id} onClick={() => setActive({ id: score.id, page: 0 })}>{score.source.name}</button>)}</div>}
         <div className="score-review-actions">{review.pages.map(page => <button type="button" aria-pressed={shown.number === page.number} data-review-page={page.number} key={page.number} onClick={() => setActive({ id: review.id, page: page.number })}>Page {page.number}</button>)}</div>
         {complete && !busy && <button type="button" data-tool-download onClick={download}>{batch ? 'Download ZIP' : 'Download MIDI'}</button>}
-        {open && <PageReview key={`${review.id}:${shown.number}`} page={shown}/>}
+        {(open || modeSwitch) && <PageReview key={`${review.id}:${shown.number}`} page={shown}/>}
       </div>}
-    </section>
+    </section>;
+
+  return modeSwitch ? workspace : <details ref={disclosure} className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{title}</summary>
+    {workspace}
   </details>;
 }
 

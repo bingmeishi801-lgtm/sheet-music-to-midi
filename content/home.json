@@ -1,8 +1,8 @@
 {
   "title": "Sheet Music to MIDI: Free Piano Score Converter",
-  "description": "Sheet Music to MIDI is designed for free conversion of one printed piano page, with separate playback for each hand. Conversion is not available yet.",
+  "description": "Convert printed piano scores to editable MIDI for free. Review and play back one page, combine ordered PDF pages, or export a batch in your browser.",
   "h1": "Sheet Music to MIDI",
-  "heroText": "Sheet Music to MIDI is for turning a printed piano page into an editable MIDI file without typing the notes by hand. The free option covers one page per conversion and needs no account. The converter isn’t available yet.",
+  "heroText": "Turn printed piano scores into editable MIDI. Convert one page, combine PDF pages, or export a batch for free in your browser. No account needed.",
   "ctas": [
     {
       "label": "Choose a score page",

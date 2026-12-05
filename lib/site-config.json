@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Sheet Music to MIDI: Free Piano Score Converter",
-      "description": "Sheet Music to MIDI is designed for free conversion of one printed piano page, with separate playback for each hand. Conversion is not available yet.",
+      "description": "Convert printed piano scores to editable MIDI for free. Review and play back one page, combine ordered PDF pages, or export a batch in your browser.",
       "index": true,
       "canonical": "/",
       "navLabel": "Converter",
@@ -77,7 +77,7 @@
       "path": "/about/",
       "contentKey": "about",
       "title": "About Sheet Music to MIDI",
-      "description": "Learn what Sheet Music to MIDI is designed for, which piano scores to prepare, and what to check in an editable MIDI file. Conversion is not available yet.",
+      "description": "Learn which piano scores to prepare for Sheet Music to MIDI and what to check in your editable MIDI file.",
       "index": false,
       "canonical": "/about/",
       "navLabel": "About",
@@ -1053,8 +1053,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display&display=swap"
   ],
   "ogImage": "/images/practice-page.png",
   "brandLogo": "/brand/logo.svg",
