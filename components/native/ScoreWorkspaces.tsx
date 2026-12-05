@@ -57,6 +57,8 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [progress, setProgress] = useState<number>();
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const [opening, setOpening] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const sources = useRef(new Set<ScoreSource>());
   const abort = useRef<AbortController | null>(null);
@@ -78,6 +80,13 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
   async function add(files: File[]) {
     if (busy || !files.length) return;
     if (batch && scores.length + files.length > 5) { setError('Choose up to five scores.'); return; }
+    if (!batch) {
+      // Reveal the real workspace immediately, including progress or an error.
+      // Do not reopen on completion: the visitor may collapse it while it loads.
+      if (disclosure.current) disclosure.current.open = true;
+      setOpen(true);
+      setOpening(true);
+    }
     setBusy(true); setStatus('Opening score files…'); setError('');
     const added: Score[] = [];
     let failed = false;
@@ -95,7 +104,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
       if (!batch) scores.forEach(discard);
       setScores(batch ? [...scores, ...added] : added);
     }
-    setBusy(false); setStatus('');
+    setOpening(false); setBusy(false); setStatus('');
     if (failed) setError(batch ? 'One or more scores could not be opened. Choose readable JPG, PNG or PDF files up to 15 MB.' : 'Choose an unlocked PDF up to 15 MB.');
   }
 
@@ -169,7 +178,7 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
     }
   }
 
-  return <details className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
+  return <details ref={disclosure} className="score-extra" onToggle={event => setOpen(event.currentTarget.open)}>
     <summary>{title}</summary>
     <section className="score-tool" aria-label={title} data-tool={mode} data-capability={mode} data-operation={batch ? 'export-score-batch' : 'merge-ordered-pages'}>
       <p>{batch ? 'Choose up to five scores per batch and up to 20 pages per score.' : 'Choose up to 10 pages from one PDF. Ordered export follows the source page order.'}</p>
@@ -177,11 +186,11 @@ export function ScoreWorkspace({ mode }: { mode: Mode }) {
         <input hidden type="file" multiple={batch} accept={batch ? '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png' : '.pdf,application/pdf'} data-tool-input="source" aria-label={batch ? 'Add scores' : 'Choose PDF'} ref={input} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void add(files); }}/>
         <button type="button" disabled={busy} onClick={() => input.current?.click()}>{batch ? 'Add scores' : scores.length ? 'Change PDF' : 'Choose PDF'}</button>
       </div>
-      {scores.map(score => <fieldset className="score-page-picks" key={score.id} data-input-score disabled={busy}>
+      {(batch || (open && !opening)) && scores.map(score => <fieldset className="score-page-picks" key={score.id} data-input-score disabled={busy}>
         <legend>{score.source.name}</legend>
         {batch && <button type="button" onClick={() => { discard(score); setScores(current => current.filter(item => item.id !== score.id)); setStatus(''); setError(''); }}>Remove score</button>}
         <div>{Array.from({ length: score.source.pages }, (_, index) => index + 1).map(number => <label key={number}>
-          <input type="checkbox" data-page-pick={number} checked={score.picks.includes(number)} disabled={score.picks.length >= pageLimit && !score.picks.includes(number)} onChange={event => pick(score.id, number, event.currentTarget.checked)}/> Page {number}
+          <input type="checkbox" data-page-pick={batch || (!busy && (score.picks.length < pageLimit || score.picks.includes(number))) ? number : undefined} checked={score.picks.includes(number)} disabled={score.picks.length >= pageLimit && !score.picks.includes(number)} onChange={event => pick(score.id, number, event.currentTarget.checked)}/> Page {number}
         </label>)}</div>
       </fieldset>)}
       <button type="button" data-tool-primary data-tool-action="primary" className="score-primary" disabled={!ready || busy || complete} onClick={() => void run()}>{batch ? 'Review scores' : 'Review selected pages'}</button>
