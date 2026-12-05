@@ -112,6 +112,18 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+function productionDomainRedirectFor(url, siteUrl) {
+  if (!url.hostname.endsWith(".workers.dev") || !siteUrl) return null;
+  let target;
+  try { target = new URL(siteUrl); } catch { return null; }
+  if (target.protocol !== "https:" || target.hostname === url.hostname) return null;
+  // Set components rather than resolving a relative URL: even a path that
+  // starts with // must stay on the configured origin.
+  target.pathname = url.pathname;
+  target.search = url.search;
+  return `${target.origin}${target.pathname}${target.search}`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -121,6 +133,10 @@ export default {
       const headers = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
       if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: httpsRedirectStatus(request.method), headers });
+    }
+    const canonicalUrl = preview ? null : productionDomainRedirectFor(url, env.NEXT_PUBLIC_SITE_URL);
+    if (canonicalUrl) {
+      return new Response(null, { status: 301, headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     }
     const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
     const response = isApi ? await apiRoute(request, env, url) : await env.ASSETS.fetch(request);
