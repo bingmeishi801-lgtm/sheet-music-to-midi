@@ -77,7 +77,7 @@
       "path": "/about/",
       "contentKey": "about",
       "title": "About Sheet Music to MIDI",
-      "description": "See how Sheet Music to MIDI reads printed piano notation, what the result contains, and who runs the converter.",
+      "description": "Learn what Sheet Music to MIDI is designed for, which piano scores to prepare, and what to check in an editable MIDI file. Conversion is not available yet.",
       "index": false,
       "canonical": "/about/",
       "navLabel": "About",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:b45ea71038852cb50d6be826f3421d82b4c710aacbabc18377c12395d0de1025",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/contact/",
@@ -1103,6 +1103,7 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NN4B68C5B0"
   }
