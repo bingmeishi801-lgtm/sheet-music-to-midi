@@ -691,6 +691,11 @@
           ],
           "actions": [
             {
+              "do": "wait-for",
+              "target": "[data-tool='ordered-pages'] [data-page-pick='2']",
+              "timeoutMs": 8000
+            },
+            {
               "do": "click",
               "target": "[data-page-pick]",
               "nth": [

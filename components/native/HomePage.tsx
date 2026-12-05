@@ -11,7 +11,6 @@ type Point = { title: string; body: string };
 // The tool owns #choose-your-page, so the guide chapter of the same name gets its own id.
 const chapterId = (id: string) => id === 'choose-your-page' ? 'guide-choose-your-page' : id;
 const pad = (n: number) => String(n).padStart(2, '0');
-const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
 const pointsOf = (section: Section): Point[] => (section.steps?.length ? section.steps : section.items) ?? [];
 const countLabel = (section: Section) => section.steps?.length ? g.steps(section.steps.length) : g.points(pointsOf(section).length);
 const CLOSING = 'back-to-converter';
@@ -82,7 +81,6 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <figure>{art(CARD_ART[i % CARD_ART.length])}</figure>
           <span className="guide-no">{pad(i + 1)}</span>
           <strong>{section.title}</strong>
-          <p><CopyText text={firstSentence(section.body)}/></p>
           <span className="guide-more">{countLabel(section)} <span aria-hidden="true">↓</span></span>
         </a>
       </li>)}</ol>

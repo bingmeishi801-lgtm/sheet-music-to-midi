@@ -213,7 +213,8 @@ export function ScoreWorkspace({ mode, modeSwitch }: { mode: Mode; modeSwitch?: 
         {batch ? 'Try two example scores' : 'Try an example PDF'}
       </button>
       <ul className="score-credit" data-shipsite-example-credit>
-        {examplesByMode[mode].map(({ id, title, composer }) => <li key={id}>{title} · {composer} · <a href={`https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${id}`}>Mutopia engraving and edition</a> · Public domain</li>)}
+        <li>Public-domain scores</li>
+        {examplesByMode[mode].map(({ id, title, composer }) => <li key={id}>{title} · {composer} · <a href={`https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${id}`}>Mutopia edition</a></li>)}
       </ul>
       {(batch || (open && !opening)) && scores.map(score => <fieldset className="score-page-picks" key={score.id} data-input-score disabled={busy}>
         <legend>{score.source.name}</legend>
