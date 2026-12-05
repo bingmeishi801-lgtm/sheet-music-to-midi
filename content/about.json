@@ -1,30 +1,36 @@
 {
   "title": "About Sheet Music to MIDI",
-  "description": "Learn what Sheet Music to MIDI is designed for, which piano scores to prepare, and what to check in an editable MIDI file. Conversion is not available yet.",
+  "description": "Learn how to turn a printed piano score into MIDI, which JPG, PNG or PDF pages work best, and what to check before using the result.",
   "h1": "About Sheet Music to MIDI",
-  "heroText": "Sheet Music to MIDI is designed to turn printed piano notation into editable MIDI for practice or arranging. Conversion is not available yet.",
+  "heroText": "The [sheet music to MIDI converter](/#choose-your-page) turns a page of printed piano music into an editable MIDI file for practice or arranging. Single-page conversion is free, runs in your browser, and needs no account.",
   "ctas": [],
   "sections": [
     {
       "id": "how-it-reads",
       "title": "Start with a clear piano score",
-      "body": "Choose one printed page with both piano staves in view. If you photograph it, keep the camera square to the page and avoid shadows across the staff lines. Check the edges before saving: a cropped clef, key signature, or last bar can make the notes harder to interpret.",
+      "body": "Choose a JPG or PNG image, or select one page from a PDF. Keep both piano staves in view, including the clefs, key signature and final bar. If you take a photo, hold the camera square to the page and avoid glare or shadows across the staff lines.",
       "items": [
         {
           "title": "Use notation, not a recording",
-          "body": "A score shows the pitches and note lengths the software is meant to read. An audio recording already contains a performance; it is not an input for this tool."
+          "body": "The converter reads the written notes and rhythms on the page. It does not transcribe audio or capture a pianist’s tone, touch or timing."
         }
       ]
     },
     {
       "id": "scope",
       "title": "What to check in the MIDI",
-      "body": "The intended output is an editable MIDI file with separate tracks for the two hands, not a picture of the score. In a MIDI editor, compare one measure at a time with the original. Start with accidentals and note lengths, then listen to each hand on its own to spot notes assigned to the wrong track."
+      "body": "MIDI stores note and timing data, not a scan of the score or an audio recording. Open the downloaded .mid file in a MIDI editor or digital audio workstation to edit the notes, change the tempo or assign a different instrument.",
+      "items": [
+        {
+          "title": "Compare the playback with the printed page",
+          "body": "Recognition can miss or misread notes. In the converter, select a measure and listen to each hand on its own. Compare the pitches, accidentals and note lengths against the source before relying on the result."
+        }
+      ]
     },
     {
       "id": "operator",
       "title": "Who runs the site",
-      "body": "This is an independent site run by its owner. For availability updates, return to the [converter home page](/). If you have a question, use the [contact form](/contact/) or read the [privacy notice](/privacy/) before sharing any personal information."
+      "body": "This is an independent site run by its owner. To report a conversion problem, use the [contact form](/contact/). Your score and MIDI stay on your device during conversion; see the [privacy notice](/privacy/) for details."
     }
   ],
   "schema": {
